@@ -107,6 +107,10 @@ button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .srow{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;margin-top:8px;font-family:var(--ui);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 .spec{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:4px;font-family:var(--ui);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center}
 .spec span{flex:1}.spec b{display:block;color:var(--fg);font-size:10px;margin-top:4px}.spec .me b{color:var(--pink2)}
+/* temperament chips */
+.temps{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.temps button{font-family:var(--ui);font-size:11px;letter-spacing:.14em;padding:8px 12px;border:1px solid var(--line);background:rgba(11,4,20,.6);color:var(--muted);text-shadow:none}
+.temps button.on{border-color:var(--pink);color:#fff;background:rgba(255,45,138,.18);box-shadow:0 0 12px rgba(255,45,138,.35)}
 /* likeness */
 .lk{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;position:relative;z-index:1}
 @media (max-width:480px){.lk{grid-template-columns:1fr}}
@@ -117,6 +121,9 @@ select:focus{border-color:var(--pink)}
 .cp span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--muted)}
 .used{display:none;margin-top:14px;padding:12px 14px;border:1px solid var(--pink);border-radius:4px;color:var(--pink2);font-style:italic;position:relative;z-index:1}
 .used.on{display:block}
+.temps{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;margin-bottom:8px}
+.temps button{padding:8px 12px;font-size:11px;letter-spacing:.12em;border-color:var(--line);color:var(--muted);background:#0b0414;text-shadow:none}
+.temps button.on{border-color:var(--pink);color:#fff;background:var(--pink);box-shadow:0 0 12px rgba(255,45,138,.5)}
 /* sliders */
 .pool{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;position:relative;z-index:1}
 .pool .n{font-family:var(--display);font-size:30px;color:var(--cyan);font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(46,230,255,.6)}
@@ -288,9 +295,10 @@ ol li{margin-top:6px}
   <section class="step" id="s5l">
     <div class="eyebrow">Likeness</div>
     <h2>What do you look like?</h2>
-    <div class="mystic"><img class="mys" alt="The Mystic"><div class="bubble"><b>The Mystic</b>I'm not drawing you from memory. Tell me what you look like and the card will look like you. Skip what you don't care about.</div></div>
+    <div class="mystic"><img class="mys" alt="The Mystic"><div class="bubble"><b>The Mystic</b>I'm not drawing you from memory. Tell me what you look like and the card will look like you. Skip what you don't care about, but give me three words for how you carry yourself. Those I don't skip.</div></div>
     <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <div class="lk">
+        <div><label class="f" for="lk_gender">Gender</label><select id="lk_gender"><option value="">—</option><option>man</option><option>woman</option><option>non-binary</option><option>prefer not to say</option></select></div>
         <div><label class="f" for="lk_height">Height</label><select id="lk_height"><option value="">—</option><option>short</option><option>average height</option><option>tall</option><option>very tall</option></select></div>
         <div><label class="f" for="lk_build">Build</label><select id="lk_build"><option value="">—</option><option>slim</option><option>average build</option><option>athletic</option><option>stocky</option><option>heavy</option><option>huge</option></select></div>
         <div><label class="f" for="lk_age">Age</label><select id="lk_age"><option value="">—</option><option>late teens</option><option>early twenties</option><option>late twenties</option><option>thirties</option><option>forties</option><option>fifties or older</option></select></div>
@@ -300,7 +308,16 @@ ol li{margin-top:6px}
         <div><label class="f" for="lk_skin">Skin tone</label><div class="cp"><input type="color" id="lk_skin" value="#c58c5e"><span id="lk_skin_v">#c58c5e</span></div></div>
         <div><label class="f" for="lk_haircol">Hair colour</label><div class="cp"><input type="color" id="lk_haircol" value="#2b1a12"><span id="lk_haircol_v">#2b1a12</span></div></div>
       </div>
+      <label class="f">Temperament: pick three</label>
+      <div class="temps" id="temps"></div>
+      <div class="hint">Or type your own, one word each: <input type="text" id="lk_custom" maxlength="40" placeholder="e.g. unhinged, smug" style="width:auto;display:inline-block;font-size:16px;padding:6px 10px"></div>
+      <label class="f" for="lk_t1">Temperament: three words</label>
+      <div class="lk" style="grid-template-columns:1fr 1fr 1fr"><div><input type="text" id="lk_t1" maxlength="16" placeholder="e.g. feral"></div><div><input type="text" id="lk_t2" maxlength="16" placeholder="e.g. smug"></div><div><input type="text" id="lk_t3" maxlength="16" placeholder="e.g. tired"></div></div>
+      <div class="hint">One word each. They decide the expression and the posture in your portrait.</div>
       <label class="f" for="lk_extra">Anything else</label><input type="text" id="lk_extra" maxlength="80" placeholder="glasses, tattoos, a scar, a gold tooth">
+      <label class="f">Temperament <small id="tcount">pick three</small></label>
+      <div class="temps" id="temps"></div>
+      <input type="text" id="lk_tcustom" maxlength="16" placeholder="or type your own word and press enter">
     </div>
     <div class="btns"><button class="ghost" id="back5l">Back</button><button class="primary" id="b5l">Set my stats</button></div>
   </section>
@@ -465,10 +482,15 @@ $("back3").onclick=()=>go(2);
 $("back4").onclick=()=>go(3);
 $("b4").onclick=()=>{const v=id=>$(id).value.trim();if(!v("wname")){$("wname").focus();return;}S.names={w:v("wname"),light:v("mlight")||"Light",heavy:v("mheavy")||"Heavy",special:v("mspec")||"Special"};go(5);};
 
-// 5 likeness
+// 5 likeness + temperament (exactly three words)
 ["lk_skin","lk_haircol"].forEach(id=>$(id).addEventListener("input",()=>$(id+"_v").textContent=$(id).value));
+const TEMPS=["stoic","feral","boisterous","humble","aggressive","flamboyant","crazy","calm","cunning","firm","cheerful","grim","cocky","gentle","wild","proud","shy","ruthless","loyal","sly","jolly","brooding","serene","reckless","girthy","noble","nervous","smug","weary","holy"];
+S.temps=[];
+function paintTemps(){$("temps").innerHTML=[...new Set([...TEMPS,...S.temps])].map(t=>`<button type="button" class="${S.temps.includes(t)?"on":""}" data-t="${t}">${t}</button>`).join("");$("tcount").textContent=S.temps.length>=3?"three chosen":`pick ${3-S.temps.length} more`;document.querySelectorAll("#temps button").forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(S.temps.includes(t))S.temps=S.temps.filter(x=>x!==t);else if(S.temps.length<3)S.temps.push(t);paintTemps();});}
+paintTemps();
+$("lk_tcustom").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const t=$("lk_tcustom").value.trim().toLowerCase().replace(/[^a-z-]/g,"").slice(0,16);if(t&&!S.temps.includes(t)&&S.temps.length<3){S.temps.push(t);paintTemps();}$("lk_tcustom").value="";}});
 $("back5l").onclick=()=>go(4);
-$("b5l").onclick=()=>{const v=id=>$(id).value.trim();S.like={h:v("lk_height"),b:v("lk_build"),a:v("lk_age"),e:v("lk_eyes"),hr:v("lk_hair"),f:v("lk_beard"),s:v("lk_skin"),hc:v("lk_haircol"),x:v("lk_extra")};buildSliders();go(6);};
+$("b5l").onclick=()=>{if(S.temps.length<3){$("tcount").textContent="pick three words first";$("tcount").style.color="var(--pink)";return;}const v=id=>$(id).value.trim();S.like={h:v("lk_height"),b:v("lk_build"),a:v("lk_age"),e:v("lk_eyes"),hr:v("lk_hair"),f:v("lk_beard"),s:v("lk_skin"),hc:v("lk_haircol"),x:v("lk_extra"),t:S.temps.join(",")};buildSliders();go(6);};
 
 // 5 sliders: raising one takes from the others in proportion to what they have above 5
 function buildSliders(){$("sliders").innerHTML=STATS.map(([k,d])=>`<div class="st"><div class="nm">${k}<small>${d}</small></div><input type="range" id="r_${k}" min="5" max="40" value="${S.stats[k]}" aria-label="${k}"><div class="v" id="v_${k}">${S.stats[k]}</div></div>`).join("");STATS.forEach(([k])=>{const r=$("r_"+k);r.addEventListener("input",()=>setStat(k,+r.value));});paint();}
