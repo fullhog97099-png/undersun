@@ -36,6 +36,14 @@
    "rp": 0,
    "division": "Mud",
    "level": 1
+  },
+  {
+   "handle": "fot330",
+   "name": "Fotis the Hairy",
+   "faction": "wild_host",
+   "rp": 0,
+   "division": "Mud",
+   "level": 1
   }
  ],
  "warriors": {
@@ -233,6 +241,94 @@
      "ticks": 96
     }
    ]
+  },
+  "fot330": {
+   "handle": "fot330",
+   "name": "Fotis the Hairy",
+   "faction": "wild_host",
+   "character": "alpha",
+   "trait": {
+    "name": "Pack Bond",
+    "desc": "Pet passive doubled"
+   },
+   "moves": {
+    "light": {
+     "name": "Slap like a girl",
+     "dmg": 16,
+     "acc": 0.95,
+     "cd": 0,
+     "fx": []
+    },
+    "heavy": {
+     "name": "Greek Grunt",
+     "dmg": 34,
+     "acc": 0.75,
+     "cd": 3,
+     "fx": []
+    },
+    "special": {
+     "name": "Lexus es330",
+     "dmg": 38,
+     "acc": 0.7,
+     "cd": 5,
+     "fx": [
+      "charge"
+     ]
+    }
+   },
+   "pet": {
+    "species": "onkey",
+    "species_name": "Onkey",
+    "tier": "epic",
+    "name": "\u0398\u03ad\u03bc\u03b7"
+   },
+   "stats": {
+    "might": 26,
+    "speed": 11,
+    "grit": 20,
+    "cunning": 23,
+    "luck": 20
+   },
+   "level": 1,
+   "xp": 0,
+   "unspent_points": 0,
+   "rp": 0,
+   "division": "Mud",
+   "best_division": "Mud",
+   "streak": 0,
+   "record": {
+    "wins": 0,
+    "losses": 0
+   },
+   "titles": [],
+   "giantslayer": 0,
+   "essence": 0,
+   "gold": 0,
+   "gear": {
+    "weapon": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "armor": {
+     "tier": "rare",
+     "soulbound": true
+    },
+    "trinket": {
+     "tier": "rare",
+     "soulbound": true
+    }
+   },
+   "spectrum": [
+    "ember_circle",
+    "shadow_court",
+    "wild_host",
+    "iron_legion",
+    "hallowed_order"
+   ],
+   "last_featured_day": null,
+   "enlisted": "2026-12-01",
+   "card": null,
+   "fights": []
   }
  },
  "generated": "2026-12-01"
