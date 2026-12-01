@@ -404,7 +404,7 @@ function remember(h){try{const v=(localStorage.getItem("dusk_enlisted")||"").spl
 const S={handle:"",fate:null,char:null,names:{},stats:{might:20,speed:20,grit:20,cunning:20,luck:20},pet:"",step:1};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function go(n){S.step=n;document.querySelectorAll(".step").forEach((s,i)=>s.classList.toggle("show",i===n-1));[...$("rail").children].forEach((r,i)=>r.classList.toggle("on",i<n));window.scrollTo({top:0,behavior:"smooth"});}
+function go(n){S.step=n;$("sp").classList.remove("show");document.querySelectorAll(".step:not(#sp)").forEach((s,i)=>s.classList.toggle("show",i===n-1));[...$("rail").children].forEach((r,i)=>r.classList.toggle("on",i<n));window.scrollTo({top:0,behavior:"smooth"});}
 
 // 1
 let PUB=null;
