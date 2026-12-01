@@ -1,0 +1,239 @@
+{
+ "season": {
+  "number": 1,
+  "name": "Full Hog",
+  "day": 0,
+  "days": 24,
+  "next_war_day": 3,
+  "territories": {
+   "The Snout": "hallowed_order",
+   "The Spine": "wild_host",
+   "The Flank": "ember_circle",
+   "The Haunch": "wild_host",
+   "The Belly": "wild_host"
+  },
+  "faction_points": {
+   "iron_legion": 49,
+   "shadow_court": 23,
+   "ember_circle": 34,
+   "wild_host": 7,
+   "hallowed_order": 39
+  }
+ },
+ "ladder": [
+  {
+   "handle": "sapampon",
+   "name": "The Full Hog",
+   "faction": "iron_legion",
+   "rp": 0,
+   "division": "Mud",
+   "level": 1
+  },
+  {
+   "handle": "christopher_zorn",
+   "name": "The pisser",
+   "faction": "hallowed_order",
+   "rp": 0,
+   "division": "Mud",
+   "level": 1
+  }
+ ],
+ "warriors": {
+  "sapampon": {
+   "handle": "sapampon",
+   "name": "The Full Hog",
+   "faction": "iron_legion",
+   "character": "berserker",
+   "trait": {
+    "name": "Red Mist",
+    "desc": "+2 Might each time it is hit"
+   },
+   "moves": {
+    "light": {
+     "name": "chomp",
+     "dmg": 16,
+     "acc": 0.95,
+     "cd": 0,
+     "fx": []
+    },
+    "heavy": {
+     "name": "bite",
+     "dmg": 32,
+     "acc": 0.8,
+     "cd": 3,
+     "fx": []
+    },
+    "special": {
+     "name": "molest",
+     "dmg": 45,
+     "acc": 0.65,
+     "cd": 5,
+     "fx": [
+      "self_bleed"
+     ]
+    }
+   },
+   "pet": {
+    "species": "the_hog",
+    "species_name": "Quarter Hog",
+    "tier": "s",
+    "name": "The Hog"
+   },
+   "stats": {
+    "might": 10,
+    "speed": 23,
+    "grit": 24,
+    "cunning": 13,
+    "luck": 30
+   },
+   "level": 1,
+   "xp": 0,
+   "unspent_points": 0,
+   "rp": 0,
+   "division": "Mud",
+   "best_division": "Mud",
+   "streak": 0,
+   "record": {
+    "wins": 0,
+    "losses": 0
+   },
+   "titles": [],
+   "giantslayer": 0,
+   "essence": 0,
+   "gold": 0,
+   "gear": {
+    "weapon": {
+     "tier": "rare",
+     "soulbound": true
+    },
+    "armor": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "trinket": {
+     "tier": "rare",
+     "soulbound": true
+    }
+   },
+   "spectrum": [
+    "hallowed_order",
+    "wild_host",
+    "iron_legion",
+    "ember_circle",
+    "shadow_court"
+   ],
+   "last_featured_day": null,
+   "enlisted": "2026-12-01",
+   "card": "cards/sapampon.png",
+   "fights": [
+    {
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "christopher_zorn",
+     "won": false,
+     "ticks": 96
+    }
+   ]
+  },
+  "christopher_zorn": {
+   "handle": "christopher_zorn",
+   "name": "The pisser",
+   "faction": "hallowed_order",
+   "character": "martyr",
+   "trait": {
+    "name": "Last Breath",
+    "desc": "Survives one lethal hit at 1 HP"
+   },
+   "moves": {
+    "light": {
+     "name": "a lil bit hydrated",
+     "dmg": 14,
+     "acc": 0.95,
+     "cd": 0,
+     "fx": []
+    },
+    "heavy": {
+     "name": "VERY hydrated",
+     "dmg": 24,
+     "acc": 0.8,
+     "cd": 3,
+     "fx": [
+      "mend"
+     ]
+    },
+    "special": {
+     "name": "scenic piss",
+     "dmg": 0,
+     "acc": 1.0,
+     "cd": 5,
+     "fx": [
+      "shield",
+      "mend"
+     ]
+    }
+   },
+   "pet": {
+    "species": "booby",
+    "species_name": "Blue-footed Booby",
+    "tier": "rare",
+    "name": "johnson"
+   },
+   "stats": {
+    "might": 36,
+    "speed": 7,
+    "grit": 11,
+    "cunning": 16,
+    "luck": 30
+   },
+   "level": 1,
+   "xp": 0,
+   "unspent_points": 0,
+   "rp": 0,
+   "division": "Mud",
+   "best_division": "Mud",
+   "streak": 0,
+   "record": {
+    "wins": 0,
+    "losses": 0
+   },
+   "titles": [],
+   "giantslayer": 0,
+   "essence": 0,
+   "gold": 0,
+   "gear": {
+    "weapon": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "armor": {
+     "tier": "rare",
+     "soulbound": true
+    },
+    "trinket": {
+     "tier": "common",
+     "soulbound": true
+    }
+   },
+   "spectrum": [
+    "wild_host",
+    "ember_circle",
+    "hallowed_order",
+    "shadow_court",
+    "iron_legion"
+   ],
+   "last_featured_day": null,
+   "enlisted": "2026-12-01",
+   "card": "cards/christopher_zorn.png",
+   "fights": [
+    {
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "sapampon",
+     "won": true,
+     "ticks": 96
+    }
+   ]
+  }
+ },
+ "generated": "2026-12-01"
+}

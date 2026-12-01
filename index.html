@@ -91,6 +91,22 @@ button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .ch .confirm{display:none;margin-top:12px;font-family:var(--ui);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--pink);padding:8px;text-align:center;border-radius:3px;animation:pulse 1.2s infinite}
 .ch.sel .confirm{display:block}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(255,45,138,0)}50%{box-shadow:0 0 18px rgba(255,45,138,.8)}}
+/* profile */
+.prof{margin-top:20px}
+.prof .card-img{display:block;width:min(420px,100%);margin:0 auto 18px;border-radius:6px;box-shadow:0 0 30px rgba(46,230,255,.25)}
+.prof .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip{font-family:var(--ui);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
+.chip b{color:var(--cyan2);font-weight:900}
+.chip.pink{border-color:var(--pink);color:var(--pink2)}
+.ptable{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px;white-space:nowrap}
+.ptable th{font-family:var(--ui);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.ptable td{padding:9px 6px;border-bottom:1px solid rgba(74,42,112,.5);color:var(--fg)}
+.ptable td.w{color:var(--cyan);font-family:var(--ui);font-size:11px;letter-spacing:.16em}
+.ptable td.l{color:var(--pink);font-family:var(--ui);font-size:11px;letter-spacing:.16em}
+.pips{display:flex;gap:3px}.pips i{flex:1;height:10px;background:#1a0b2e;border:1px solid var(--line);border-radius:1px}.pips i.on{background:var(--cyan);border-color:var(--cyan2);box-shadow:0 0 6px rgba(46,230,255,.5)}
+.srow{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;margin-top:8px;font-family:var(--ui);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.spec{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:4px;font-family:var(--ui);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center}
+.spec span{flex:1}.spec b{display:block;color:var(--fg);font-size:10px;margin-top:4px}.spec .me b{color:var(--pink2)}
 /* likeness */
 .lk{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;position:relative;z-index:1}
 @media (max-width:480px){.lk{grid-template-columns:1fr}}
@@ -219,9 +235,18 @@ ol li{margin-top:6px}
       <label class="f" for="handle">Your Instagram handle</label>
       <input type="text" id="handle" placeholder="@yourname" autocomplete="off" spellcheck="false" maxlength="40">
       <div class="hint">Your faction, pet and starter gear are tied to this handle. Get it wrong and you enlist a stranger.</div>
-      <div class="used" id="used">That handle is already in the pit. One warrior per handle, and the first one stands. If that's you and something's wrong, message the page.</div>
+      <div class="used" id="used">That handle is already in the pit, and its profile isn't published yet (it goes up the morning after you enlist). One warrior per handle; if something's wrong, message the page.</div>
     </div>
     <div class="btns"><button class="primary" id="b1">Enter the pit</button></div>
+  </section>
+
+  <!-- profile: shown when a handle already has a warrior -->
+  <section class="step" id="sp">
+    <div class="eyebrow">Your warrior</div>
+    <h2 id="p_name">—</h2>
+    <div class="mystic"><svg><use href="#i-mystic"/></svg><div class="bubble"><b>The Mystic</b><span id="p_line">You're already in the pit. Here's how you're doing.</span></div></div>
+    <div class="prof" id="p_body"></div>
+    <div class="btns"><button class="ghost" id="p_back">Back</button></div>
   </section>
 
   <!-- 2 faction -->
@@ -382,7 +407,40 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function go(n){S.step=n;document.querySelectorAll(".step").forEach((s,i)=>s.classList.toggle("show",i===n-1));[...$("rail").children].forEach((r,i)=>r.classList.toggle("on",i<n));window.scrollTo({top:0,behavior:"smooth"});}
 
 // 1
-$("b1").onclick=()=>{let h=$("handle").value.trim().replace(/^@/,"");if(!/^[a-zA-Z0-9._]{1,30}$/.test(h)){$("handle").focus();$("handle").style.borderColor="var(--pink)";return;}if(ENLISTED.includes(hid(h))||seen(h)){$("used").classList.add("on");$("handle").style.borderColor="var(--pink)";return;}$("used").classList.remove("on");S.handle=h;S.fate=fate(h);buildWheel();go(2);};
+let PUB=null;
+async function loadPublic(){if(PUB)return PUB;try{const r=await fetch("data/warriors.json",{cache:"no-store"});if(r.ok)PUB=await r.json();}catch(e){}return PUB;}
+function showProfile(){document.querySelectorAll(".step").forEach(x=>x.classList.remove("show"));$("sp").classList.add("show");window.scrollTo({top:0,behavior:"smooth"});}
+$("p_back").onclick=()=>go(1);
+const TIERC={common:"var(--t-common)",rare:"var(--t-rare)",super_rare:"var(--t-super)",epic:"var(--t-epic)",legendary:"var(--t-legendary)",s:"var(--t-s)",ss:"#dfe7f1"};
+function renderProfile(w,pub){const sea=pub.season;$("p_name").textContent=w.name;
+  const rec=w.record;const nextWar=sea.next_war_day;const elig=w.last_featured_day==null||sea.day-w.last_featured_day>=7;
+  const pip=k=>`<div class="pips">${[...Array(8)].map((_,i)=>`<i class="${w.stats[k]>=(i+1)*5?"on":""}"></i>`).join("")}</div>`;
+  const fights=w.fights.map(f=>`<tr><td>${f.day?"Day "+f.day:"Exhibition"}</td><td>${esc(f.kind)}</td><td>@${esc(f.vs)}</td><td class="${f.won?"w":"l"}">${f.won?"WIN":"LOSS"}</td><td>${f.ticks}t${f.rp!=null?" · "+(f.rp>0?"+":"")+f.rp+" RP":""}${f.prize?" · "+esc(f.prize):""}${f.underdog?" · underdog":""}</td></tr>`).join("");
+  $("p_body").innerHTML=`${w.card?`<img class="card-img" src="${w.card}" alt="">`:""}
+  <div class="row"><span class="chip pink"><b>${esc(FACTIONS[w.faction].n)}</b></span><span class="chip">${esc(w.character)}</span><span class="chip">Level <b>${w.level}</b></span><span class="chip"><b>${esc(w.division)}</b> · ${w.rp} RP</span><span class="chip">Record <b>${rec.wins}–${rec.losses}</b></span>${w.streak>=2?`<span class="chip">Streak <b>${w.streak}</b></span>`:""}</div>
+  <div class="row"><span class="chip">Pet <b style="color:${TIERC[w.pet.tier]}">${esc(w.pet.name)}</b> · ${esc(w.pet.tier.replace("_"," "))} ${esc(w.pet.species_name)}</span><span class="chip">Essence <b>${w.essence}</b></span><span class="chip">Gold <b>${w.gold}</b></span>${w.unspent_points?`<span class="chip pink">${w.unspent_points} points to spend</span>`:""}</div>
+  <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="eyebrow">What's next</div>
+    <p style="margin:0">Skirmish every morning. ${elig?"You're <b style='color:var(--cyan2)'>eligible for the wheel</b> tonight.":"Off the wheel until day "+(w.last_featured_day+7)+"."} Next faction war: <b style="color:var(--pink2)">day ${nextWar}</b>. Season day ${sea.day} of ${sea.days}.</p>
+    ${w.unspent_points?`<p>You have ${w.unspent_points} level-up points waiting. Message the page with your key and the split (e.g. "might:3 luck:2").</p>`:""}
+  </div>
+  <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="eyebrow">Stats</div>
+    ${["might","speed","grit","cunning","luck"].map(k=>`<div class="srow"><span>${k}</span>${pip(k)}</div>`).join("")}
+    <div class="eyebrow" style="margin-top:18px">Moves</div>
+    ${["light","heavy","special"].map(m=>{const v=w.moves[m];return `<div class="srow"><span>${m}</span><span style="font-family:var(--body);font-size:17px;letter-spacing:0;text-transform:none;color:var(--fg)"><i>${esc(v.name)}</i> <span style="color:var(--dim)">· ${v.dmg?v.dmg+" dmg · ":""}${Math.round(v.acc*100)}% · ${v.cd?"CD "+v.cd:"no CD"}${v.fx.length?" · "+v.fx.join(", "):""}</span></span></div>`;}).join("")}
+    <div class="eyebrow" style="margin-top:18px">Matchups</div>
+    <div class="spec">${w.spectrum.map((f,i)=>`<span class="${f===w.faction?"me":""}">${["very weak","weak","you","strong","very strong"][i]}<b>${esc(FACTIONS[f].n)}</b></span>`).join("")}</div>
+  </div>
+  <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="eyebrow">Fight history</div>
+    ${fights?`<div style="overflow-x:auto"><table class="ptable"><tr><th>when</th><th>kind</th><th>vs</th><th></th><th>detail</th></tr>${fights}</table></div>`:"<p style='margin:0'>No fights yet. Your first skirmish is the next morning.</p>"}
+  </div>`;}
+$("b1").onclick=async()=>{let h=$("handle").value.trim().replace(/^@/,"");if(!/^[a-zA-Z0-9._]{1,30}$/.test(h)){$("handle").focus();$("handle").style.borderColor="var(--pink)";return;}
+  const pub=await loadPublic();const w=pub&&pub.warriors[h.toLowerCase()];
+  if(w){renderProfile(w,pub);showProfile();return;}
+  if(ENLISTED.includes(hid(h))||seen(h)){$("used").classList.add("on");$("handle").style.borderColor="var(--pink)";return;}
+  $("used").classList.remove("on");S.handle=h;S.fate=fate(h);buildWheel();go(2);};
 $("handle").addEventListener("keydown",e=>{if(e.key==="Enter")$("b1").click();});
 
 // 2 wheel: the generated wheel face; wedge i (ring order) is centred i*72 degrees clockwise from the top
