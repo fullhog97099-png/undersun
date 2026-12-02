@@ -13,10 +13,10 @@
    "The Belly": "wild_host"
   },
   "faction_points": {
-   "iron_legion": 49,
+   "iron_legion": 55,
    "shadow_court": 23,
    "ember_circle": 34,
-   "wild_host": 7,
+   "wild_host": 15,
    "hallowed_order": 39
   }
  },
@@ -161,6 +161,7 @@
    "card": "cards/sapampon.png",
    "fights": [
     {
+     "id": "ex_sapampon_christopher_zorn",
      "day": 0,
      "kind": "exhibition",
      "vs": "christopher_zorn",
@@ -267,6 +268,7 @@
    "card": "cards/christopher_zorn.png",
    "fights": [
     {
+     "id": "ex_sapampon_christopher_zorn",
      "day": 0,
      "kind": "exhibition",
      "vs": "sapampon",
