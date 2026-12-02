@@ -44,6 +44,22 @@
    "rp": 0,
    "division": "Mud",
    "level": 1
+  },
+  {
+   "handle": "hanny",
+   "name": "Big boy boris",
+   "faction": "iron_legion",
+   "rp": 0,
+   "division": "Mud",
+   "level": 1
+  },
+  {
+   "handle": "themystic",
+   "name": "The Mystic",
+   "faction": "wild_host",
+   "rp": 0,
+   "division": "Mud",
+   "level": 1
   }
  ],
  "warriors": {
@@ -352,6 +368,200 @@
    "last_featured_day": null,
    "enlisted": "2026-12-01",
    "card": "cards/fot330.png",
+   "fights": []
+  },
+  "hanny": {
+   "handle": "hanny",
+   "name": "Big boy boris",
+   "faction": "iron_legion",
+   "character": "juggernaut",
+   "trait": {
+    "name": "Unstoppable",
+    "desc": "Attacks cannot be dodged while below 50% HP"
+   },
+   "moves": {
+    "light": {
+     "name": "Sloppy slash",
+     "dmg": 17,
+     "acc": 0.95,
+     "cd": 0,
+     "fx": []
+    },
+    "heavy": {
+     "name": "Mega monstrosity",
+     "dmg": 34,
+     "acc": 0.75,
+     "cd": 3,
+     "fx": [
+      "stagger"
+     ]
+    },
+    "special": {
+     "name": "Wet Willy",
+     "dmg": 40,
+     "acc": 0.7,
+     "cd": 5,
+     "fx": [
+      "sunder"
+     ]
+    }
+   },
+   "pet": {
+    "species": "helicoprion",
+    "species_name": "Helicoprion",
+    "tier": "common",
+    "name": "Roklovstein",
+    "stat": "might",
+    "boost": 1,
+    "doubled": false,
+    "effects": [],
+    "next_tier": "rare",
+    "next_cost": 2,
+    "essence": 0
+   },
+   "stats": {
+    "might": 12,
+    "speed": 21,
+    "grit": 26,
+    "cunning": 21,
+    "luck": 20
+   },
+   "level": 1,
+   "xp": 0,
+   "unspent_points": 0,
+   "rp": 0,
+   "division": "Mud",
+   "best_division": "Mud",
+   "streak": 0,
+   "record": {
+    "wins": 0,
+    "losses": 0
+   },
+   "titles": [],
+   "giantslayer": 0,
+   "essence": 0,
+   "gold": 0,
+   "gear": {
+    "weapon": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "armor": {
+     "tier": "rare",
+     "soulbound": true
+    },
+    "trinket": {
+     "tier": "common",
+     "soulbound": true
+    }
+   },
+   "spectrum": [
+    "hallowed_order",
+    "wild_host",
+    "iron_legion",
+    "ember_circle",
+    "shadow_court"
+   ],
+   "last_featured_day": null,
+   "enlisted": "2026-12-02",
+   "card": null,
+   "fights": []
+  },
+  "themystic": {
+   "handle": "themystic",
+   "name": "The Mystic",
+   "faction": "wild_host",
+   "character": "stalker",
+   "trait": {
+    "name": "Ambusher",
+    "desc": "Dodge doubled for the first 20 ticks"
+   },
+   "moves": {
+    "light": {
+     "name": "Ayyyyyy",
+     "dmg": 14,
+     "acc": 0.95,
+     "cd": 0,
+     "fx": []
+    },
+    "heavy": {
+     "name": "Hoo Hoo Hoooo",
+     "dmg": 32,
+     "acc": 0.7,
+     "cd": 3,
+     "fx": [
+      "stagger"
+     ]
+    },
+    "special": {
+     "name": "The Big Cheese",
+     "dmg": 24,
+     "acc": 0.85,
+     "cd": 5,
+     "fx": [
+      "shield"
+     ]
+    }
+   },
+   "pet": {
+    "species": "helicoprion",
+    "species_name": "Helicoprion",
+    "tier": "rare",
+    "name": "The High Sheriff",
+    "stat": "might",
+    "boost": 2,
+    "doubled": false,
+    "effects": [],
+    "next_tier": "super_rare",
+    "next_cost": 3,
+    "essence": 0
+   },
+   "stats": {
+    "might": 20,
+    "speed": 20,
+    "grit": 20,
+    "cunning": 20,
+    "luck": 20
+   },
+   "level": 1,
+   "xp": 0,
+   "unspent_points": 0,
+   "rp": 0,
+   "division": "Mud",
+   "best_division": "Mud",
+   "streak": 0,
+   "record": {
+    "wins": 0,
+    "losses": 0
+   },
+   "titles": [],
+   "giantslayer": 0,
+   "essence": 0,
+   "gold": 0,
+   "gear": {
+    "weapon": {
+     "tier": "rare",
+     "soulbound": true
+    },
+    "armor": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "trinket": {
+     "tier": "rare",
+     "soulbound": true
+    }
+   },
+   "spectrum": [
+    "ember_circle",
+    "shadow_court",
+    "wild_host",
+    "iron_legion",
+    "hallowed_order"
+   ],
+   "last_featured_day": null,
+   "enlisted": "2026-12-02",
+   "card": null,
    "fights": []
   }
  },
