@@ -103,10 +103,14 @@ button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .ptable td{padding:9px 6px;border-bottom:1px solid rgba(74,42,112,.5);color:var(--fg)}
 .ptable td.w{color:var(--cyan);font-family:var(--ui);font-size:11px;letter-spacing:.16em}
 .ptable td.l{color:var(--pink);font-family:var(--ui);font-size:11px;letter-spacing:.16em}
+@media (max-width:520px){.ptable{white-space:normal}.ptable tr:first-child{display:none}.ptable tr{display:grid;grid-template-columns:auto auto 1fr;grid-template-areas:"a b d" "c c e";gap:3px 8px;padding:9px 0;border-bottom:1px solid rgba(74,42,112,.5);align-items:baseline}
+.ptable td{display:block;padding:0;border:0}.ptable td:nth-child(1){grid-area:a}.ptable td:nth-child(2){grid-area:b;color:var(--dim);font-family:var(--ui);font-size:10px;letter-spacing:.18em;text-transform:uppercase}.ptable td:nth-child(3){grid-area:c}.ptable td:nth-child(4){grid-area:d;justify-self:end}.ptable td:nth-child(5){grid-area:e;justify-self:end;color:var(--dim);font-size:13px;text-align:right}}
 .pips{display:flex;gap:3px}.pips i{flex:1;height:10px;background:#1a0b2e;border:1px solid var(--line);border-radius:1px}.pips i.on{background:var(--cyan);border-color:var(--cyan2);box-shadow:0 0 6px rgba(46,230,255,.5)}
 .srow{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center;margin-top:8px;font-family:var(--ui);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 .spec{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:4px;font-family:var(--ui);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center}
 .spec span{flex:1}.spec b{display:block;color:var(--fg);font-size:10px;margin-top:4px}.spec .me b{color:var(--pink2)}
+@media (max-width:520px){.spec{display:grid;grid-template-columns:1fr;gap:6px;text-align:left}.spec span{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:3px}.spec b{margin-top:0;font-size:11px}.spec .me{border-color:var(--pink2)}
+.srow{grid-template-columns:72px 1fr;gap:8px}.srow span:last-child{font-size:15px!important}}
 /* temperament chips */
 .temps{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
 .temps button{font-family:var(--ui);font-size:11px;letter-spacing:.14em;padding:8px 12px;border:1px solid var(--line);background:rgba(11,4,20,.6);color:var(--muted);text-shadow:none}
