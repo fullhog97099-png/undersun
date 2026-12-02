@@ -60,6 +60,14 @@
    "rp": 0,
    "division": "Mud",
    "level": 1
+  },
+  {
+   "handle": "example1",
+   "name": "Mommy JugJug",
+   "faction": "iron_legion",
+   "rp": 0,
+   "division": "Mud",
+   "level": 1
   }
  ],
  "warriors": {
@@ -647,6 +655,104 @@
      "n": 5
     }
    ]
+  },
+  "example1": {
+   "handle": "example1",
+   "name": "Mommy JugJug",
+   "faction": "iron_legion",
+   "character": "juggernaut",
+   "trait": {
+    "name": "Unstoppable",
+    "desc": "Attacks cannot be dodged while below 50% HP"
+   },
+   "moves": {
+    "light": {
+     "name": "T-D SL@P",
+     "dmg": 17,
+     "acc": 0.95,
+     "cd": 0,
+     "fx": []
+    },
+    "heavy": {
+     "name": "Bounce on it",
+     "dmg": 34,
+     "acc": 0.75,
+     "cd": 3,
+     "fx": [
+      "stagger"
+     ]
+    },
+    "special": {
+     "name": "Pneumatic Wafflestomp",
+     "dmg": 40,
+     "acc": 0.7,
+     "cd": 5,
+     "fx": [
+      "sunder"
+     ]
+    }
+   },
+   "pet": {
+    "species": "booby",
+    "species_name": "Blue-footed Booby",
+    "tier": "super_rare",
+    "name": "Areola",
+    "stat": "cunning",
+    "boost": 3,
+    "doubled": false,
+    "effects": [],
+    "next_tier": "epic",
+    "next_cost": 4,
+    "essence": 0
+   },
+   "stats": {
+    "might": 24,
+    "speed": 24,
+    "grit": 24,
+    "cunning": 17,
+    "luck": 11
+   },
+   "level": 1,
+   "xp": 0,
+   "unspent_points": 0,
+   "rp": 0,
+   "division": "Mud",
+   "best_division": "Mud",
+   "streak": 0,
+   "record": {
+    "wins": 0,
+    "losses": 0
+   },
+   "titles": [],
+   "giantslayer": 0,
+   "essence": 0,
+   "gold": 0,
+   "gear": {
+    "weapon": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "armor": {
+     "tier": "rare",
+     "soulbound": true
+    },
+    "trinket": {
+     "tier": "common",
+     "soulbound": true
+    }
+   },
+   "spectrum": [
+    "hallowed_order",
+    "wild_host",
+    "iron_legion",
+    "ember_circle",
+    "shadow_court"
+   ],
+   "last_featured_day": null,
+   "enlisted": "2026-12-02",
+   "pw_hash": "7e68bd3e7905a09e7f47cef0ec39ccbe564f069bbebe0cab0173890c1af6b23d",
+   "card": null,
+   "fights": []
   }
  },
  "generated": "2026-12-02"
