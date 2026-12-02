@@ -323,6 +323,15 @@
    "card": "cards/christopher_zorn.png",
    "fights": [
     {
+     "id": "ex06_alexandramahajan_christopher_zorn",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "alexandramahajan",
+     "won": false,
+     "ticks": 54,
+     "n": 6
+    },
+    {
      "id": "ex02_sapampon_christopher_zorn",
      "day": 0,
      "kind": "exhibition",
@@ -857,8 +866,18 @@
    "last_featured_day": null,
    "enlisted": "2026-12-02",
    "pw_hash": "66f700293ed2a1d95ea84ad51991bdb78326e572cc987184da93eee217695f6d",
-   "card": null,
-   "fights": []
+   "card": "cards/alexandramahajan.png",
+   "fights": [
+    {
+     "id": "ex06_alexandramahajan_christopher_zorn",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "christopher_zorn",
+     "won": true,
+     "ticks": 54,
+     "n": 6
+    }
+   ]
   }
  },
  "generated": "2026-12-02"
