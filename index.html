@@ -645,11 +645,10 @@ document.addEventListener("keydown",e=>{if(!$("replay").classList.contains("on")
 document.addEventListener("click",e=>{const tr=e.target.closest&&e.target.closest("tr.rp");if(tr&&tr.dataset.id)openReplay(tr.dataset.id);});
 
 /* ---------------- one-tap send: posts the enlistment to the Mystic's inbox. INBOX.form is a Google Form (see SETUP.md); without it the button falls back to a pre-filled email. */
-const INBOX={email:"fullhog97099@gmail.com",form:null};
+const INBOX={url:"",email:"fullhog97099@gmail.com"};   // url: the Apps Script web app (SETUP.md). Empty = fall back to a pre-filled email.
 async function sendEnlistment(){const code=$("vcode").textContent,build=$("bcode").textContent,box=$("sent"),btn=$("send");
   box.className="sent";btn.disabled=true;btn.textContent="Sending…";
-  if(INBOX.form){try{const fd=new FormData();fd.append(INBOX.form.handle,S.handle);fd.append(INBOX.form.code,code+"\n"+build);
-      await fetch(INBOX.form.action,{method:"POST",mode:"no-cors",body:fd});
+  if(INBOX.url){try{await fetch(INBOX.url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({handle:S.handle,code:code+"\n"+build})});
       box.textContent="Sent. The Mystic has "+S.names.w+". Now comment "+code+" on the pinned post.";box.classList.add("on");btn.textContent="Sent ✓";return;}
     catch(e){box.textContent="Couldn't send from here. Use Copy and paste it under the pinned post instead.";box.className="sent on err";btn.disabled=false;btn.textContent="Send it to the Mystic";return;}}
   const subject=encodeURIComponent(`${code} @${S.handle} — ${S.names.w}`),body=encodeURIComponent(code+"\n"+build+"\n\n(sent from the enlistment page)");
