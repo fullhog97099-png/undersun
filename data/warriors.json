@@ -751,7 +751,7 @@
    "last_featured_day": null,
    "enlisted": "2026-12-02",
    "pw_hash": "7e68bd3e7905a09e7f47cef0ec39ccbe564f069bbebe0cab0173890c1af6b23d",
-   "card": null,
+   "card": "cards/example1.png",
    "fights": []
   }
  },
