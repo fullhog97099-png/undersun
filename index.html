@@ -556,7 +556,9 @@ function showGate(mode){document.querySelectorAll(".step").forEach(s=>s.classLis
   window.scrollTo({top:0,behavior:"smooth"});}
 $("b1").onclick=async()=>{let h=$("handle").value.trim().replace(/^@/,"");if(!/^[a-zA-Z0-9._]{1,30}$/.test(h)){$("handle").focus();$("handle").style.borderColor="var(--pink)";return;}
   $("handle").style.borderColor="";GATE.handle=h;GATE.pub=await loadPublic();GATE.w=GATE.pub&&GATE.pub.warriors[h.toLowerCase()]||null;
-  if(GATE.w)showGate("known");else if(ENLISTED.includes(hid(h))||seen(h))showGate("pending");else showGate("new");};
+  if(GATE.w)showGate("known");
+  else if(!GATE.pub&&ENLISTED.includes(hid(h))){$("handle").style.borderColor="var(--pink)";$("g_msg").textContent="";alert("Couldn't reach the roster just now. Pull to refresh and try again.");return;}
+  else if(ENLISTED.includes(hid(h))||seen(h))showGate("pending");else showGate("new");};
 $("handle").addEventListener("keydown",e=>{if(e.key==="Enter")$("b1").click();});
 $("g_back").onclick=$("g_back2").onclick=()=>{go(1);$("handle").focus();};
 $("g_create").onclick=async()=>{const pw=$("pw").value;if(pw.length<6){$("pw").focus();$("pw").style.borderColor="var(--pink)";return;}
