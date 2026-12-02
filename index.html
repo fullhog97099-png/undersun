@@ -247,6 +247,7 @@ ol li{margin-top:6px}
 .feed p.m{border-left:3px solid var(--pink);padding:6px 10px;margin:8px 0;background:rgba(255,45,138,.08);color:var(--fg);font-style:italic}
 .feed p.m i{display:block;font-style:normal;font-family:var(--ui);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
 .rpctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.rpctl button{flex:1;min-width:110px}
+.sent{display:none;margin:4px 0 14px;padding:10px 14px;border:1px solid var(--cyan);border-radius:4px;background:rgba(46,230,255,.08);color:var(--cyan2);font-size:15px;text-align:center;position:relative;z-index:1}.sent.on{display:block}.sent.err{border-color:var(--pink);color:var(--pink2);background:rgba(255,45,138,.08)}
 .rpdone{margin-top:12px;padding:12px;border:1px solid var(--pink);border-radius:4px;background:rgba(255,45,138,.1);font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-align:center;display:none}
 @media (max-width:520px){.rpf{gap:6px}.fighter .nm{font-size:11px}.feed{height:220px;font-size:14px}.vs{font-size:16px}}
 </style>
@@ -402,11 +403,12 @@ ol li{margin-top:6px}
       <div class="eyebrow" style="text-align:center;position:relative;z-index:1">Your enlistment code</div>
       <div class="code" id="vcode">ENLIST-0000</div>
       <div class="build" id="bcode"></div>
-      <div class="btns" style="justify-content:center;position:relative;z-index:1"><button class="primary" id="copy">Copy the whole thing</button><span class="toast" id="toast"></span></div>
+      <div class="btns" style="justify-content:center;position:relative;z-index:1;flex-wrap:wrap"><button class="primary" id="send">Send it to the Mystic</button><button id="copy">Copy the whole thing</button><span class="toast" id="toast"></span></div>
+      <div class="sent" id="sent"></div>
       <ol>
-        <li>Open the pinned post on the page and paste it as a comment.</li>
-        <li>Your card goes up the day you're verified.</li>
-        <li>Your first skirmish is the next morning.</li>
+        <li><b>Send it</b> with the button: one tap and the Mystic has your warrior.</li>
+        <li>Then <b>comment your ENLIST code</b> on the pinned post from this account. That's the proof the handle is yours.</li>
+        <li>Your card goes up once both are in. Your first skirmish is the next morning.</li>
       </ol>
     </div>
     <div class="eyebrow" style="margin-top:28px;text-align:center">Your card, as it will be drawn</div>
@@ -641,5 +643,18 @@ $("rp_close").onclick=closeReplay;$("replay").addEventListener("click",e=>{if(e.
 $("rp_next").onclick=()=>{rpStop();rpStep();};$("rp_play").onclick=rpPlay;$("rp_end").onclick=()=>{rpStop();while(rpStep()){}};
 document.addEventListener("keydown",e=>{if(!$("replay").classList.contains("on"))return;if(e.key==="Escape")closeReplay();if(e.key===" "||e.key==="ArrowRight"){e.preventDefault();rpStop();rpStep();}});
 document.addEventListener("click",e=>{const tr=e.target.closest&&e.target.closest("tr.rp");if(tr&&tr.dataset.id)openReplay(tr.dataset.id);});
+
+/* ---------------- one-tap send: posts the enlistment to the Mystic's inbox. INBOX.form is a Google Form (see SETUP.md); without it the button falls back to a pre-filled email. */
+const INBOX={email:"fullhog97099@gmail.com",form:null};
+async function sendEnlistment(){const code=$("vcode").textContent,build=$("bcode").textContent,box=$("sent"),btn=$("send");
+  box.className="sent";btn.disabled=true;btn.textContent="Sending…";
+  if(INBOX.form){try{const fd=new FormData();fd.append(INBOX.form.handle,S.handle);fd.append(INBOX.form.code,code+"\n"+build);
+      await fetch(INBOX.form.action,{method:"POST",mode:"no-cors",body:fd});
+      box.textContent="Sent. The Mystic has "+S.names.w+". Now comment "+code+" on the pinned post.";box.classList.add("on");btn.textContent="Sent ✓";return;}
+    catch(e){box.textContent="Couldn't send from here. Use Copy and paste it under the pinned post instead.";box.className="sent on err";btn.disabled=false;btn.textContent="Send it to the Mystic";return;}}
+  const subject=encodeURIComponent(`${code} @${S.handle} — ${S.names.w}`),body=encodeURIComponent(code+"\n"+build+"\n\n(sent from the enlistment page)");
+  location.href=`mailto:${INBOX.email}?subject=${subject}&body=${body}`;
+  box.textContent="Your mail app should open with everything filled in; just hit send. Then comment "+code+" on the pinned post.";box.classList.add("on");btn.disabled=false;btn.textContent="Send it to the Mystic";}
+$("send").onclick=sendEnlistment;
 </script>
 </body></html>
