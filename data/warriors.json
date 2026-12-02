@@ -162,12 +162,49 @@
    "card": "cards/sapampon.png",
    "fights": [
     {
-     "id": "ex_sapampon_christopher_zorn",
+     "id": "ex05_sapampon_themystic",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "themystic",
+     "won": false,
+     "ticks": 70,
+     "n": 5
+    },
+    {
+     "id": "ex04_sapampon_hanny",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "hanny",
+     "won": true,
+     "ticks": 49,
+     "n": 4
+    },
+    {
+     "id": "ex03_sapampon_fot330",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "fot330",
+     "won": true,
+     "ticks": 56,
+     "n": 3
+    },
+    {
+     "id": "ex02_sapampon_christopher_zorn",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "christopher_zorn",
+     "won": true,
+     "ticks": 56,
+     "n": 2
+    },
+    {
+     "id": "ex01_sapampon_christopher_zorn",
      "day": 0,
      "kind": "exhibition",
      "vs": "christopher_zorn",
      "won": false,
-     "ticks": 96
+     "ticks": 96,
+     "n": 1
     }
    ]
   },
@@ -270,12 +307,22 @@
    "card": "cards/christopher_zorn.png",
    "fights": [
     {
-     "id": "ex_sapampon_christopher_zorn",
+     "id": "ex02_sapampon_christopher_zorn",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "sapampon",
+     "won": false,
+     "ticks": 56,
+     "n": 2
+    },
+    {
+     "id": "ex01_sapampon_christopher_zorn",
      "day": 0,
      "kind": "exhibition",
      "vs": "sapampon",
      "won": true,
-     "ticks": 96
+     "ticks": 96,
+     "n": 1
     }
    ]
   },
@@ -373,7 +420,17 @@
    "enlisted": "2026-12-01",
    "pw_hash": "843eab41c7535b418631f2c172941e3a77aba99911411499de63dfe06b5c0134",
    "card": "cards/fot330.png",
-   "fights": []
+   "fights": [
+    {
+     "id": "ex03_sapampon_fot330",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "sapampon",
+     "won": false,
+     "ticks": 56,
+     "n": 3
+    }
+   ]
   },
   "hanny": {
    "handle": "hanny",
@@ -471,7 +528,17 @@
    "enlisted": "2026-12-02",
    "pw_hash": "df5bb830eaca2400d7654974775bce82bd898ca46a9f1f45fe1a17ec07241dbd",
    "card": "cards/hanny.png",
-   "fights": []
+   "fights": [
+    {
+     "id": "ex04_sapampon_hanny",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "sapampon",
+     "won": false,
+     "ticks": 49,
+     "n": 4
+    }
+   ]
   },
   "themystic": {
    "handle": "themystic",
@@ -569,7 +636,17 @@
    "enlisted": "2026-12-02",
    "pw_hash": "49ff6dbb0e0570b40235e0180f3502538d854459265416f4ea8c4702de6969f6",
    "card": "cards/themystic.png",
-   "fights": []
+   "fights": [
+    {
+     "id": "ex05_sapampon_themystic",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "sapampon",
+     "won": true,
+     "ticks": 70,
+     "n": 5
+    }
+   ]
   }
  },
  "generated": "2026-12-02"
