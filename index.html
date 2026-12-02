@@ -501,7 +501,7 @@ function fate(handle){
 }
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 // handles already in the pit, as hashes (refreshed when the page is republished); plus this device's own memory
-const ENLISTED=["6910b95e", "77866bbb", "7ded6df3", "89934329", "89fdbe92", "e0700812", "e12c8b45"];
+const ENLISTED=["6910b95e", "77866bbb", "7ded6df3", "89934329", "89fdbe92", "8f3d56b9", "e0700812", "e12c8b45"];
 const hid=h=>xmur3("undersun-s1|"+h.toLowerCase().replace(/^@/,""))().toString(16);
 function seen(h){try{return (localStorage.getItem("dusk_enlisted")||"").split(",").includes(hid(h));}catch(e){return false;}}
 function remember(h,code){try{const v=(localStorage.getItem("dusk_enlisted")||"").split(",").filter(Boolean);v.push(hid(h));localStorage.setItem("dusk_enlisted",v.join(","));if(code)localStorage.setItem("dusk_code_"+hid(h),code);}catch(e){}}

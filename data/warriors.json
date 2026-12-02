@@ -76,6 +76,14 @@
    "rp": 0,
    "division": "Mud",
    "level": 1
+  },
+  {
+   "handle": "elli_risaman",
+   "name": "Elliot the Unwashed",
+   "faction": "hallowed_order",
+   "rp": 0,
+   "division": "Mud",
+   "level": 1
   }
  ],
  "warriors": {
@@ -878,6 +886,105 @@
      "n": 6
     }
    ]
+  },
+  "elli_risaman": {
+   "handle": "elli_risaman",
+   "name": "Elliot the Unwashed",
+   "faction": "hallowed_order",
+   "character": "martyr",
+   "trait": {
+    "name": "Last Breath",
+    "desc": "Survives one lethal hit at 1 HP"
+   },
+   "moves": {
+    "light": {
+     "name": "Showering? Without me.",
+     "dmg": 14,
+     "acc": 0.95,
+     "cd": 0,
+     "fx": []
+    },
+    "heavy": {
+     "name": "Soap",
+     "dmg": 24,
+     "acc": 0.8,
+     "cd": 3,
+     "fx": [
+      "mend"
+     ]
+    },
+    "special": {
+     "name": "Minion Mitzvah",
+     "dmg": 0,
+     "acc": 1.0,
+     "cd": 5,
+     "fx": [
+      "shield",
+      "mend"
+     ]
+    }
+   },
+   "pet": {
+    "species": "onkey",
+    "species_name": "Onkey",
+    "tier": "epic",
+    "name": "Ian McConnell",
+    "stat": "luck",
+    "boost": 5,
+    "doubled": false,
+    "effects": [],
+    "next_tier": "legendary",
+    "next_cost": 6,
+    "essence": 0
+   },
+   "stats": {
+    "might": 23,
+    "speed": 11,
+    "grit": 21,
+    "cunning": 14,
+    "luck": 31
+   },
+   "level": 1,
+   "xp": 0,
+   "unspent_points": 0,
+   "rp": 0,
+   "division": "Mud",
+   "best_division": "Mud",
+   "streak": 0,
+   "record": {
+    "wins": 0,
+    "losses": 0
+   },
+   "titles": [],
+   "giantslayer": 0,
+   "essence": 0,
+   "gold": 0,
+   "gear": {
+    "weapon": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "armor": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "trinket": {
+     "tier": "rare",
+     "soulbound": true
+    }
+   },
+   "spectrum": [
+    "wild_host",
+    "ember_circle",
+    "hallowed_order",
+    "shadow_court",
+    "iron_legion"
+   ],
+   "last_featured_day": null,
+   "enlisted": "2026-12-02",
+   "pw_hash": "5d35367658627816f51ceba2455d7bb828305bf8a249263911cc403eebf0ba12",
+   "card": null,
+   "fights": []
   }
  },
  "generated": "2026-12-02"
