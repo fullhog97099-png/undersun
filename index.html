@@ -742,7 +742,7 @@ document.addEventListener("click",async e=>{if(!(e.target&&e.target.id==="al_sen
 
 /* ---------------- the soundtrack: plays on its own where the browser allows it, otherwise from the first tap; the top-right button mutes */
 (function(){const a=$("theme"),b=$("snd");if(!a||!b)return;
-  const TRACKS=[["audio/title_screen","Title Screen"],["audio/fight_ring","Fight Ring"],["audio/upon_us","Upon Us"],["audio/full_hog_theme","Full Hog Rising"]];let i=0;
+  const TRACKS=[["audio/title_screen","Title Screen"],["audio/fight_ring","Fight Ring"],["audio/upon_us","Upon Us"],["audio/full_hog_theme","Full Hog Rising"],["audio/undersun","Undersun"]];let i=0;
   const canOgg=a.canPlayType&&a.canPlayType("audio/ogg; codecs=vorbis");
   const load=k=>{i=k%TRACKS.length;a.src=TRACKS[i][0]+(canOgg?".ogg":".mp3");b.title=TRACKS[i][1];};
   let muted=false;try{muted=localStorage.getItem("dusk_sound")==="0";}catch(e){}
