@@ -253,6 +253,16 @@ ol li{margin-top:6px}
 .alloc{margin-top:12px;border:1px solid var(--pink);border-radius:4px;padding:12px;background:rgba(255,45,138,.06)}.alloc .ar{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;margin:6px 0;font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.alloc .ar b{font-size:16px;color:#fff;min-width:60px;text-align:right}.alloc .ar button{padding:6px 12px;font-size:14px;min-width:0}.alloc .ar .ctl{display:flex;gap:6px;justify-content:flex-end}
 .rpdone{margin-top:12px;padding:12px;border:1px solid var(--pink);border-radius:4px;background:rgba(255,45,138,.1);font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-align:center;display:none}
 @media (max-width:520px){.rpf{gap:6px}.fighter .nm{font-size:11px}.feed{height:220px;font-size:14px}.vs{font-size:16px}}
+
+/* ---- sound toggle */
+.snd{display:flex;justify-content:center;margin:-4px 0 10px;position:relative;z-index:2}
+#snd{display:inline-flex;align-items:center;gap:8px;font-family:var(--ui);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);background:rgba(11,4,20,.6);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;cursor:pointer;text-shadow:none;min-width:0}
+#snd i{width:14px;height:14px;border-radius:50%;border:2px solid var(--dim);display:inline-block;position:relative}
+#snd i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--dim)}
+#snd[aria-pressed="true"]{color:var(--cyan2);border-color:var(--cyan)}
+#snd[aria-pressed="true"] i{border-color:var(--cyan);animation:pulse 1.2s ease-in-out infinite}
+#snd[aria-pressed="true"] i::after{background:var(--cyan)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,230,255,.6)}50%{box-shadow:0 0 0 6px rgba(46,230,255,0)}}
 </style>
 
 <div class="plane" aria-hidden="true"><div class="glow"></div><div class="sun"></div><div class="grid"></div><div class="scan"></div></div>
@@ -269,6 +279,8 @@ ol li{margin-top:6px}
 <div class="wrap">
   <h1 data-text="Dusk of the Undersun"><span>Dusk of the Undersun</span></h1>
   <div class="season">Season One · Full Hog</div>
+  <div class="snd"><button id="snd" type="button" aria-pressed="false"><i></i><span>Sound</span></button></div>
+  <audio id="theme" loop preload="none"><source src="audio/full_hog_theme.ogg" type="audio/ogg"><source src="audio/full_hog_theme.mp3" type="audio/mpeg"></audio>
   <div class="rail" id="rail" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
   <!-- 1 handle -->
@@ -722,5 +734,13 @@ document.addEventListener("click",async e=>{if(!(e.target&&e.target.id==="al_sen
     catch(err){box.textContent="Couldn't send from here; try again in a minute.";box.className="sent on err";btn.disabled=false;btn.textContent="Send it to the Mystic";return;}}
   const body=encodeURIComponent(`ALLOCATE @${w.handle}\n${Object.entries(AL.split).filter(([k,v])=>v).map(([k,v])=>k+":"+v).join(" ")}\npw:${S.auth}`);
   location.href=`mailto:${INBOX.email}?subject=${encodeURIComponent("ALLOCATE @"+w.handle)}&body=${body}`;box.textContent="Your mail app should open with it filled in; just hit send.";box.className="sent on";btn.disabled=false;btn.textContent="Send it to the Mystic";});
+
+/* ---------------- the theme: starts on a tap (browsers block sound before one), remembers the choice */
+(function(){const a=$("theme"),b=$("snd");if(!a||!b)return;let want=false;try{want=localStorage.getItem("dusk_sound")==="1";}catch(e){}
+  const set=on=>{b.setAttribute("aria-pressed",on?"true":"false");b.querySelector("span").textContent=on?"Sound on":"Sound";try{localStorage.setItem("dusk_sound",on?"1":"0");}catch(e){}};
+  const play=()=>{a.volume=0.75;const p=a.play();if(p&&p.catch)p.catch(()=>set(false));set(true);};
+  b.onclick=()=>{if(a.paused){play();}else{a.pause();set(false);}};
+  if(want){set(true);const once=()=>{if(a.paused)play();document.removeEventListener("pointerdown",once,true);};document.addEventListener("pointerdown",once,true);}
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&!a.paused)a.pause();else if(!document.hidden&&b.getAttribute("aria-pressed")==="true"&&a.paused)a.play().catch(()=>{});});})();
 </script>
 </body></html>
