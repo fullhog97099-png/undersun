@@ -248,6 +248,9 @@ ol li{margin-top:6px}
 .feed p.m i{display:block;font-style:normal;font-family:var(--ui);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
 .rpctl{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.rpctl button{flex:1;min-width:110px}
 .sent{display:none;margin:4px 0 14px;padding:10px 14px;border:1px solid var(--cyan);border-radius:4px;background:rgba(46,230,255,.08);color:var(--cyan2);font-size:15px;text-align:center;position:relative;z-index:1}.sent.on{display:block}.sent.err{border-color:var(--pink);color:var(--pink2);background:rgba(255,45,138,.08)}
+.ghandle{font-family:var(--display);font-size:clamp(20px,5vw,30px);color:#fff;text-shadow:3px 3px 0 var(--pink);margin:4px 0 14px;word-break:break-all;position:relative;z-index:1}
+.edit{display:inline-block;margin-left:10px;font-family:var(--ui);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--cyan);padding:4px 8px;border-radius:3px;vertical-align:middle}
+.alloc{margin-top:12px;border:1px solid var(--pink);border-radius:4px;padding:12px;background:rgba(255,45,138,.06)}.alloc .ar{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;margin:6px 0;font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.alloc .ar b{font-size:16px;color:#fff;min-width:60px;text-align:right}.alloc .ar button{padding:6px 12px;font-size:14px;min-width:0}.alloc .ar .ctl{display:flex;gap:6px;justify-content:flex-end}
 .rpdone{margin-top:12px;padding:12px;border:1px solid var(--pink);border-radius:4px;background:rgba(255,45,138,.1);font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-align:center;display:none}
 @media (max-width:520px){.rpf{gap:6px}.fighter .nm{font-size:11px}.feed{height:220px;font-size:14px}.vs{font-size:16px}}
 </style>
@@ -272,17 +275,37 @@ ol li{margin-top:6px}
   <section class="step show" id="s1">
     <div class="eyebrow">Enlistment</div>
     <h2>Come down to the pit.</h2>
-    <div class="mystic"><img class="mys" alt="The Mystic"><div class="bubble"><b>The Mystic</b>You lost? No. Nobody ends up down here by accident. Give me the name you go by up there and we'll see where the Hog puts you.</div></div>
+    <div class="mystic"><img class="mys" alt="The Mystic"><div class="bubble"><b>The Mystic</b>You lost? No. Nobody ends up down here by accident. Give me the name you go by up there and we'll see whether I know it.</div></div>
     <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <label class="f" for="handle">Your Instagram handle</label>
       <input type="text" id="handle" placeholder="@yourname" autocomplete="off" spellcheck="false" maxlength="40">
-      <div class="hint">Your faction, pet and starter gear are tied to this handle. Get it wrong and you enlist a stranger.</div>
-      <label class="f" for="pw">Choose a password</label>
-      <input type="password" id="pw" placeholder="at least 6 characters" autocomplete="new-password" maxlength="64">
-      <div class="hint">You'll need it to spend level-up points, sell gear, or change anything about your warrior. Nobody can read it back, so write it down.</div>
-      <div class="used" id="used">That handle is already in the pit, and its profile isn't published yet (it goes up the morning after you enlist). One warrior per handle; if something's wrong, message the page.</div>
+      <div class="hint">Spell it exactly as it is on your profile. Your warrior is tied to this handle.</div>
     </div>
-    <div class="btns"><button class="primary" id="b1">Enter the pit</button></div>
+    <div class="btns"><button class="primary" id="b1">Continue</button></div>
+  </section>
+
+  <!-- gate: a new name creates a password; a known name looks, or opens with its password -->
+  <section class="step" id="sg">
+    <div class="eyebrow" id="g_eyebrow">New name</div>
+    <h2 id="g_title">Never seen you.</h2>
+    <div class="mystic"><img class="mys" alt="The Mystic"><div class="bubble"><b>The Mystic</b><span id="g_line"></span></div></div>
+    <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="ghandle" id="g_handle">@</div>
+      <div id="g_new">
+        <label class="f" for="pw">Choose a password</label>
+        <input type="password" id="pw" placeholder="at least 6 characters" autocomplete="new-password" maxlength="64">
+        <label class="f" for="pw2">Type it again</label>
+        <input type="password" id="pw2" placeholder="same again" autocomplete="new-password" maxlength="64">
+        <div class="hint">You'll need it to spend level-up points or change anything about your warrior. Nobody can read it back, so write it down.</div>
+      </div>
+      <div id="g_known">
+        <div id="g_pwrow" style="display:none"><label class="f" for="pwk">Password</label>
+        <input type="password" id="pwk" placeholder="your password" autocomplete="current-password" maxlength="64"></div>
+        <div class="used" id="g_msg"></div>
+      </div>
+    </div>
+    <div class="btns" id="g_btns_new"><button class="ghost" id="g_back">Back, I mistyped it</button><button class="primary" id="g_create">That's me. Enter the pit</button></div>
+    <div class="btns" id="g_btns_known"><button class="ghost" id="g_back2">Back</button><button id="g_look">Just look</button><button class="primary" id="g_unlock">Enter password</button></div>
   </section>
 
   <!-- profile: shown when a handle already has a warrior -->
@@ -476,7 +499,7 @@ const MYSTIC_SPRITE="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHYAAACgCAYAA
 const S={handle:"",fate:null,char:null,names:{},stats:{might:20,speed:20,grit:20,cunning:20,luck:20},pet:"",step:1};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function go(n){S.step=n;$("sp").classList.remove("show");document.querySelectorAll(".step:not(#sp)").forEach((s,i)=>s.classList.toggle("show",i===n-1));[...$("rail").children].forEach((r,i)=>r.classList.toggle("on",i<n));window.scrollTo({top:0,behavior:"smooth"});}
+function go(n){S.step=n;$("sp").classList.remove("show");$("sg").classList.remove("show");document.querySelectorAll(".step:not(#sp):not(#sg)").forEach((s,i)=>s.classList.toggle("show",i===n-1));[...$("rail").children].forEach((r,i)=>r.classList.toggle("on",i<n));window.scrollTo({top:0,behavior:"smooth"});}
 
 // 1
 let PUB=null;
@@ -485,7 +508,8 @@ async function loadPublic(){if(PUB)return PUB;try{const r=await fetch("data/warr
 function showProfile(){document.querySelectorAll(".step").forEach(x=>x.classList.remove("show"));$("sp").classList.add("show");window.scrollTo({top:0,behavior:"smooth"});}
 $("p_back").onclick=()=>go(1);
 const TIERC={common:"var(--t-common)",rare:"var(--t-rare)",super_rare:"var(--t-super)",epic:"var(--t-epic)",legendary:"var(--t-legendary)",s:"var(--t-s)",ss:"#dfe7f1"};
-function renderProfile(w,pub){const sea=pub.season;$("p_name").textContent=w.name;
+function renderProfile(w,pub){const sea=pub.season;$("p_name").innerHTML=esc(w.name)+(S.auth?'<span class="edit">Edit access</span>':"");
+  $("p_line").textContent=S.auth?(w.unspent_points?"Password checks out. You've got points on the floor; spend them and I'll write it in tomorrow morning.":"Password checks out. Nothing to spend right now; come back when you level."):"Looking's free. Here's how @"+w.handle+" is doing.";
   const rec=w.record;const nextWar=sea.next_war_day;const elig=w.last_featured_day==null||sea.day-w.last_featured_day>=7;
   const pip=k=>`<div class="pips">${[...Array(8)].map((_,i)=>`<i class="${w.stats[k]>=(i+1)*5?"on":""}"></i>`).join("")}</div>`;
   const fights=w.fights.map(f=>`<tr class="${f.id?"rp":""}" data-id="${f.id||""}"><td>${f.day?"Day "+f.day:"Exhibition"}</td><td>${esc(f.kind)}</td><td>@${esc(f.vs)}</td><td class="${f.won?"w":"l"}">${f.won?"WIN":"LOSS"}</td><td>${f.ticks}t${f.rp!=null?" · "+(f.rp>0?"+":"")+f.rp+" RP":""}${f.prize?" · "+esc(f.prize):""}${f.underdog?" · underdog":""}${f.id?' <span class="watch">▶ watch</span>':""}</td></tr>`).join("");
@@ -495,7 +519,7 @@ function renderProfile(w,pub){const sea=pub.season;$("p_name").textContent=w.nam
   <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
     <div class="eyebrow">What's next</div>
     <p style="margin:0">Skirmish every morning. ${elig?"You're <b style='color:var(--cyan2)'>eligible for the wheel</b> tonight.":"Off the wheel until day "+(w.last_featured_day+7)+"."} Next faction war: <b style="color:var(--pink2)">day ${nextWar}</b>. Season day ${sea.day} of ${sea.days}.</p>
-    ${w.unspent_points?`<p>You have ${w.unspent_points} level-up points waiting. Message the page with your key and the split (e.g. "might:3 luck:2").</p>`:""}
+    ${w.unspent_points?(S.auth?allocUI(w):`<p>You have ${w.unspent_points} level-up points waiting. Open the profile with your password to spend them.</p>`):""}
   </div>
   <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
     <div class="eyebrow">Pet</div>
@@ -516,13 +540,35 @@ function renderProfile(w,pub){const sea=pub.season;$("p_name").textContent=w.nam
     <div class="eyebrow">Fight history</div>
     ${fights?`<div style="overflow-x:auto"><table class="ptable"><tr><th>when</th><th>kind</th><th>vs</th><th></th><th>detail</th></tr>${fights}</table></div>`:"<p style='margin:0'>No fights yet. Your first skirmish is the next morning.</p>"}
   </div>`;}
+const GATE={handle:"",w:null,pub:null};
+function showGate(mode){document.querySelectorAll(".step").forEach(s=>s.classList.remove("show"));$("sg").classList.add("show");
+  $("g_new").style.display=mode==="new"?"block":"none";$("g_btns_new").style.display=mode==="new"?"flex":"none";
+  $("g_known").style.display=mode==="new"?"none":"block";$("g_btns_known").style.display=mode==="new"?"none":"flex";
+  $("g_handle").textContent="@"+GATE.handle;$("g_msg").classList.remove("on");$("g_pwrow").style.display="none";$("pwk").value="";
+  if(mode==="new"){$("g_eyebrow").textContent="New name";$("g_title").textContent="Never seen you.";
+    $("g_line").textContent="@"+GATE.handle+". Never heard it. If that's not spelled like your Instagram profile, go back now; the Hog doesn't do refunds. If it's you, pick a password and we'll see where it puts you.";$("pw").value="";$("pw2").value="";$("pw").focus();}
+  else if(mode==="pending"){$("g_eyebrow").textContent="Known name";$("g_title").textContent="You're on the list.";
+    $("g_line").textContent="@"+GATE.handle+" came through here already. I haven't read the comments yet; the profile goes up the morning after I do. Nothing to see until then.";
+    $("g_look").style.display="none";$("g_unlock").style.display="none";}
+  else{$("g_eyebrow").textContent="Known name";$("g_title").textContent="@"+GATE.handle+" is in the pit.";
+    $("g_line").textContent="I know that one. Want to look, or do you want in? Looking's free. Changing anything costs the password.";
+    $("g_look").style.display="";$("g_unlock").style.display="";$("g_unlock").textContent="Enter password";}
+  window.scrollTo({top:0,behavior:"smooth"});}
 $("b1").onclick=async()=>{let h=$("handle").value.trim().replace(/^@/,"");if(!/^[a-zA-Z0-9._]{1,30}$/.test(h)){$("handle").focus();$("handle").style.borderColor="var(--pink)";return;}
-  const pub=await loadPublic();const w=pub&&pub.warriors[h.toLowerCase()];
-  if(w){renderProfile(w,pub);showProfile();return;}
-  if(ENLISTED.includes(hid(h))||seen(h)){$("used").classList.add("on");$("handle").style.borderColor="var(--pink)";return;}
-  const pw=$("pw").value;if(pw.length<6){$("pw").focus();$("pw").style.borderColor="var(--pink)";return;}
-  $("used").classList.remove("on");S.handle=h;S.pw=await pwHash(h,pw);$("pw").value="";S.fate=fate(h);buildWheel();go(2);};
-$("handle").addEventListener("keydown",e=>{if(e.key==="Enter")$("pw").focus();});$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("b1").click();});
+  $("handle").style.borderColor="";GATE.handle=h;GATE.pub=await loadPublic();GATE.w=GATE.pub&&GATE.pub.warriors[h.toLowerCase()]||null;
+  if(GATE.w)showGate("known");else if(ENLISTED.includes(hid(h))||seen(h))showGate("pending");else showGate("new");};
+$("handle").addEventListener("keydown",e=>{if(e.key==="Enter")$("b1").click();});
+$("g_back").onclick=$("g_back2").onclick=()=>{go(1);$("handle").focus();};
+$("g_create").onclick=async()=>{const pw=$("pw").value;if(pw.length<6){$("pw").focus();$("pw").style.borderColor="var(--pink)";return;}
+  if($("pw2").value!==pw){$("pw2").focus();$("pw2").style.borderColor="var(--pink)";return;}
+  S.handle=GATE.handle;S.pw=await pwHash(S.handle,pw);$("pw").value="";$("pw2").value="";S.fate=fate(S.handle);buildWheel();go(2);};
+$("pw2").addEventListener("keydown",e=>{if(e.key==="Enter")$("g_create").click();});
+$("g_look").onclick=()=>{S.auth=null;renderProfile(GATE.w,GATE.pub);showProfile();};
+$("g_unlock").onclick=async()=>{if($("g_pwrow").style.display==="none"){$("g_pwrow").style.display="block";$("g_unlock").textContent="Open with the password";$("pwk").focus();return;}
+  const pw=$("pwk").value;if(!pw){$("pwk").focus();return;}const h=await pwHash(GATE.handle,pw);
+  if(GATE.w.pw_hash&&h===GATE.w.pw_hash){S.auth=h;renderProfile(GATE.w,GATE.pub);showProfile();}
+  else{$("g_msg").textContent="That's not it. The Hog remembers passwords better than people do; if you've lost yours, message the page.";$("g_msg").classList.add("on");$("pwk").select();}};
+$("pwk").addEventListener("keydown",e=>{if(e.key==="Enter")$("g_unlock").click();});
 
 // 2 wheel: the generated wheel face; wedge i (ring order) is centred i*72 degrees clockwise from the top
 const WHEEL_COL={iron_legion:"#5b7f9e",shadow_court:"#7a3fb0",ember_circle:"#d9601f",wild_host:"#3f8a2a",hallowed_order:"#c9a227"};
@@ -655,5 +701,24 @@ async function sendEnlistment(){const code=$("vcode").textContent,build=$("bcode
   location.href=`mailto:${INBOX.email}?subject=${subject}&body=${body}`;
   box.textContent="Your mail app should open with everything filled in; just hit send. Then comment "+code+" on the pinned post.";box.classList.add("on");btn.disabled=false;btn.textContent="Send it to the Mystic";}
 $("send").onclick=sendEnlistment;
+
+/* ---------------- spending level-up points (edit access): sent to the inbox, written into the roster next morning */
+const AL={split:{},w:null};
+function allocUI(w){AL.w=w;AL.split={might:0,speed:0,grit:0,cunning:0,luck:0};
+  return `<div class="alloc"><div class="eyebrow" style="margin:0 0 8px">Spend ${w.unspent_points} points <span id="al_left" style="color:var(--cyan2)">(${w.unspent_points} left)</span></div>
+  ${["might","speed","grit","cunning","luck"].map(k=>`<div class="ar"><span>${k}</span><b id="al_${k}">${w.stats[k]}</b><span class="ctl"><button class="ghost" data-k="${k}" data-d="-1">−</button><button class="ghost" data-k="${k}" data-d="1">+</button></span></div>`).join("")}
+  <div class="hint">Cap at level ${w.level}: ${40+2*(w.level-1)} per stat.</div>
+  <div class="btns" style="margin-top:10px"><button class="primary" id="al_send" disabled>Send it to the Mystic</button></div><div class="sent" id="al_msg"></div></div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".alloc button[data-k]");if(!b||!AL.w)return;
+  const k=b.dataset.k,d=+b.dataset.d,w=AL.w,cap=40+2*(w.level-1),used=Object.values(AL.split).reduce((a,c)=>a+c,0);
+  if(d>0&&(used>=w.unspent_points||w.stats[k]+AL.split[k]>=cap))return;if(d<0&&AL.split[k]<=0)return;
+  AL.split[k]+=d;$("al_"+k).textContent=w.stats[k]+AL.split[k];const left=w.unspent_points-used-d;$("al_left").textContent=`(${left} left)`;$("al_send").disabled=left!==0;});
+document.addEventListener("click",async e=>{if(!(e.target&&e.target.id==="al_send"))return;const w=AL.w,btn=e.target,box=$("al_msg");btn.disabled=true;btn.textContent="Sending…";
+  const payload={kind:"allocate",handle:w.handle,pw:S.auth,split:AL.split};
+  if(INBOX.url){try{await fetch(INBOX.url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});
+      box.textContent="Sent. It's written into your warrior the next morning.";box.className="sent on";btn.textContent="Sent ✓";return;}
+    catch(err){box.textContent="Couldn't send from here; try again in a minute.";box.className="sent on err";btn.disabled=false;btn.textContent="Send it to the Mystic";return;}}
+  const body=encodeURIComponent(`ALLOCATE @${w.handle}\n${Object.entries(AL.split).filter(([k,v])=>v).map(([k,v])=>k+":"+v).join(" ")}\npw:${S.auth}`);
+  location.href=`mailto:${INBOX.email}?subject=${encodeURIComponent("ALLOCATE @"+w.handle)}&body=${body}`;box.textContent="Your mail app should open with it filled in; just hit send.";box.className="sent on";btn.disabled=false;btn.textContent="Send it to the Mystic";});
 </script>
 </body></html>

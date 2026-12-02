@@ -158,6 +158,7 @@
    ],
    "last_featured_day": null,
    "enlisted": "2026-12-01",
+   "pw_hash": "2cad0a1df8c366058a05a29998f3d54e4bd28d31c88e60ede4415b21e94fda95",
    "card": "cards/sapampon.png",
    "fights": [
     {
@@ -265,6 +266,7 @@
    ],
    "last_featured_day": null,
    "enlisted": "2026-12-01",
+   "pw_hash": "d57f58ff9d6fc04ff3b946a79045e71e25c9e613eba6197b92dee8ee72e2a952",
    "card": "cards/christopher_zorn.png",
    "fights": [
     {
@@ -369,6 +371,7 @@
    ],
    "last_featured_day": null,
    "enlisted": "2026-12-01",
+   "pw_hash": "843eab41c7535b418631f2c172941e3a77aba99911411499de63dfe06b5c0134",
    "card": "cards/fot330.png",
    "fights": []
   },
@@ -466,6 +469,7 @@
    ],
    "last_featured_day": null,
    "enlisted": "2026-12-02",
+   "pw_hash": "df5bb830eaca2400d7654974775bce82bd898ca46a9f1f45fe1a17ec07241dbd",
    "card": "cards/hanny.png",
    "fights": []
   },
@@ -563,6 +567,7 @@
    ],
    "last_featured_day": null,
    "enlisted": "2026-12-02",
+   "pw_hash": "49ff6dbb0e0570b40235e0180f3502538d854459265416f4ea8c4702de6969f6",
    "card": "cards/themystic.png",
    "fights": []
   }
