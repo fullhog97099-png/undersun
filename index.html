@@ -251,6 +251,7 @@ ol li{margin-top:6px}
 .ghandle{font-family:var(--display);font-size:clamp(20px,5vw,30px);color:#fff;text-shadow:3px 3px 0 var(--pink);margin:4px 0 14px;word-break:break-all;position:relative;z-index:1}
 .edit{display:inline-block;margin-left:10px;font-family:var(--ui);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--cyan);padding:4px 8px;border-radius:3px;vertical-align:middle}
 .alloc{margin-top:12px;border:1px solid var(--pink);border-radius:4px;padding:12px;background:rgba(255,45,138,.06)}.alloc .ar{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;margin:6px 0;font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.alloc .ar b{font-size:16px;color:#fff;min-width:60px;text-align:right}.alloc .ar button{padding:6px 12px;font-size:14px;min-width:0}.alloc .ar .ctl{display:flex;gap:6px;justify-content:flex-end}
+.recent{margin-top:22px}.recent .eyebrow{margin-bottom:8px}.recent table{width:100%;border-collapse:collapse}.recent td{padding:8px 6px;border-bottom:1px solid rgba(74,42,112,.5);font-size:14px;vertical-align:top}.recent td.k{font-family:var(--ui);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);white-space:nowrap}.recent tr.rp{cursor:pointer}.recent tr.rp:hover td{background:rgba(255,45,138,.08)}.recent b{color:#fff;font-weight:600}
 .rpdone{margin-top:12px;padding:12px;border:1px solid var(--pink);border-radius:4px;background:rgba(255,45,138,.1);font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-align:center;display:none}
 @media (max-width:520px){.rpf{gap:6px}.fighter .nm{font-size:11px}.feed{height:220px;font-size:14px}.vs{font-size:16px}}
 
@@ -294,6 +295,7 @@ ol li{margin-top:6px}
       <div class="hint">Spell it exactly as it is on your profile. Your warrior is tied to this handle.</div>
     </div>
     <div class="btns"><button class="primary" id="b1">Continue</button></div>
+    <div id="recent" class="recent"></div>
   </section>
 
   <!-- gate: a new name creates a password; a known name looks, or opens with its password -->
@@ -754,5 +756,14 @@ document.addEventListener("click",async e=>{if(!(e.target&&e.target.id==="al_sen
   const once=()=>{if(a.paused&&!muted)tryPlay();if(!a.paused)document.removeEventListener("pointerdown",once,true);};document.addEventListener("pointerdown",once,true);
   b.onclick=e=>{e.stopPropagation();if(muted){muted=false;set(true);tryPlay();}else{muted=true;set(false);a.pause();}};
   document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!a.paused)a.pause();}else if(!muted&&a.paused)tryPlay();});})();
+
+/* ---------------- latest in the pit: every published fight, newest first, on the front step */
+(async function(){const box=$("recent");if(!box)return;const pub=await loadPublic();if(!pub)return;
+  const seen=new Set(),rows=[];
+  for(const w of Object.values(pub.warriors)){for(const f of (w.fights||[])){if(!f.id||seen.has(f.id))continue;seen.add(f.id);
+    const me=w,opp=pub.warriors[f.vs];const win=f.won?me:opp,lose=f.won?opp:me;if(!opp)continue;
+    rows.push({id:f.id,day:f.day,n:f.n||0,kind:f.kind,win,lose,ticks:f.ticks});}}
+  if(!rows.length)return;rows.sort((a,b)=>(b.day-a.day)||(b.n-a.n));
+  box.innerHTML='<div class="eyebrow">Latest in the pit</div><table>'+rows.slice(0,12).map(r=>`<tr class="rp" data-id="${r.id}"><td class="k">${r.day?"Day "+r.day:"Exhibition"}</td><td><b>${esc(r.win.name)}</b> beat ${esc(r.lose.name)} in ${r.ticks} ticks</td><td class="k"><span class="watch">▶ watch</span></td></tr>`).join("")+'</table>';})();
 </script>
 </body></html>

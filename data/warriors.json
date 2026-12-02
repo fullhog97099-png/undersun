@@ -331,6 +331,15 @@
    "card": "cards/christopher_zorn.png",
    "fights": [
     {
+     "id": "ex07_elli_risaman_christopher_zorn",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "elli_risaman",
+     "won": true,
+     "ticks": 168,
+     "n": 7
+    },
+    {
      "id": "ex06_alexandramahajan_christopher_zorn",
      "day": 0,
      "kind": "exhibition",
@@ -877,6 +886,15 @@
    "card": "cards/alexandramahajan.png",
    "fights": [
     {
+     "id": "ex08_elli_risaman_alexandramahajan",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "elli_risaman",
+     "won": true,
+     "ticks": 61,
+     "n": 8
+    },
+    {
      "id": "ex06_alexandramahajan_christopher_zorn",
      "day": 0,
      "kind": "exhibition",
@@ -983,8 +1001,27 @@
    "last_featured_day": null,
    "enlisted": "2026-12-02",
    "pw_hash": "5d35367658627816f51ceba2455d7bb828305bf8a249263911cc403eebf0ba12",
-   "card": null,
-   "fights": []
+   "card": "cards/elli_risaman.png",
+   "fights": [
+    {
+     "id": "ex08_elli_risaman_alexandramahajan",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "alexandramahajan",
+     "won": false,
+     "ticks": 61,
+     "n": 8
+    },
+    {
+     "id": "ex07_elli_risaman_christopher_zorn",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "christopher_zorn",
+     "won": false,
+     "ticks": 168,
+     "n": 7
+    }
+   ]
   }
  },
  "generated": "2026-12-02"
