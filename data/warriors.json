@@ -68,6 +68,14 @@
    "rp": 0,
    "division": "Mud",
    "level": 1
+  },
+  {
+   "handle": "alexandramahajan",
+   "name": "the full hog",
+   "faction": "shadow_court",
+   "rp": 0,
+   "division": "Mud",
+   "level": 1
   }
  ],
  "warriors": {
@@ -752,6 +760,104 @@
    "enlisted": "2026-12-02",
    "pw_hash": "7e68bd3e7905a09e7f47cef0ec39ccbe564f069bbebe0cab0173890c1af6b23d",
    "card": "cards/example1.png",
+   "fights": []
+  },
+  "alexandramahajan": {
+   "handle": "alexandramahajan",
+   "name": "the full hog",
+   "faction": "shadow_court",
+   "character": "poisoner",
+   "trait": {
+    "name": "Tainted Blades",
+    "desc": "Every hit applies Bleed 3 for 3 ticks"
+   },
+   "moves": {
+    "light": {
+     "name": "squirt",
+     "dmg": 13,
+     "acc": 0.95,
+     "cd": 0,
+     "fx": []
+    },
+    "heavy": {
+     "name": "pegging",
+     "dmg": 24,
+     "acc": 0.8,
+     "cd": 3,
+     "fx": [
+      "bleed"
+     ]
+    },
+    "special": {
+     "name": "teehee",
+     "dmg": 20,
+     "acc": 0.85,
+     "cd": 5,
+     "fx": [
+      "bleed_amp"
+     ]
+    }
+   },
+   "pet": {
+    "species": "platybelodon",
+    "species_name": "Platybelodon",
+    "tier": "common",
+    "name": "shrimpy",
+    "stat": "grit",
+    "boost": 1,
+    "doubled": false,
+    "effects": [],
+    "next_tier": "rare",
+    "next_cost": 2,
+    "essence": 0
+   },
+   "stats": {
+    "might": 20,
+    "speed": 40,
+    "grit": 25,
+    "cunning": 10,
+    "luck": 5
+   },
+   "level": 1,
+   "xp": 0,
+   "unspent_points": 0,
+   "rp": 0,
+   "division": "Mud",
+   "best_division": "Mud",
+   "streak": 0,
+   "record": {
+    "wins": 0,
+    "losses": 0
+   },
+   "titles": [],
+   "giantslayer": 0,
+   "essence": 0,
+   "gold": 0,
+   "gear": {
+    "weapon": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "armor": {
+     "tier": "rare",
+     "soulbound": true
+    },
+    "trinket": {
+     "tier": "rare",
+     "soulbound": true
+    }
+   },
+   "spectrum": [
+    "iron_legion",
+    "hallowed_order",
+    "shadow_court",
+    "wild_host",
+    "ember_circle"
+   ],
+   "last_featured_day": null,
+   "enlisted": "2026-12-02",
+   "pw_hash": "66f700293ed2a1d95ea84ad51991bdb78326e572cc987184da93eee217695f6d",
+   "card": null,
    "fights": []
   }
  },
