@@ -448,6 +448,13 @@ function renderProfile(w,pub){const sea=pub.season;$("p_name").textContent=w.nam
     ${w.unspent_points?`<p>You have ${w.unspent_points} level-up points waiting. Message the page with your key and the split (e.g. "might:3 luck:2").</p>`:""}
   </div>
   <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="eyebrow">Pet</div>
+    <div class="row" style="align-items:center"><img src="art/pets/${w.pet.species}.jpg" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid ${TIERC[w.pet.tier]};box-shadow:0 0 14px ${TIERC[w.pet.tier]}">
+      <div style="flex:1;min-width:200px"><div style="font-family:var(--ui);font-weight:900;font-size:20px;color:${TIERC[w.pet.tier]}">${esc(w.pet.name)}</div><div style="color:var(--muted);font-style:italic">${esc(w.pet.tier.replace("_"," "))}-tier ${esc(w.pet.species_name)}</div></div></div>
+    <div class="row"><span class="chip">Feeds <b>+${w.pet.boost} ${esc(w.pet.stat)}</b>${w.pet.doubled?" · Pack Bond x2":""}</span>${(w.pet.effects||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
+    <p style="margin-top:12px">${w.pet.next_tier?`Next tier: <b style="color:var(--cyan2)">${esc(w.pet.next_tier.replace("_"," "))}</b> for ${w.pet.next_cost} Essence (you have ${w.pet.essence}). Essence drops from featured wins, war wins and one in ten skirmish wins.`:"Maxed. SS-tier. Nothing above it."}</p>
+  </div>
+  <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
     <div class="eyebrow">Stats</div>
     ${["might","speed","grit","cunning","luck"].map(k=>`<div class="srow"><span>${k}</span>${pip(k)}</div>`).join("")}
     <div class="eyebrow" style="margin-top:18px">Moves</div>

@@ -85,7 +85,17 @@
     "species": "the_hog",
     "species_name": "Quarter Hog",
     "tier": "s",
-    "name": "The Hog"
+    "name": "The Hog",
+    "stat": "grit",
+    "boost": 8,
+    "doubled": false,
+    "effects": [
+     "+3% armour while shielded",
+     "Shield 30 at 50% HP"
+    ],
+    "next_tier": "ss",
+    "next_cost": 12,
+    "essence": 0
    },
    "stats": {
     "might": 10,
@@ -184,7 +194,14 @@
     "species": "booby",
     "species_name": "Blue-footed Booby",
     "tier": "rare",
-    "name": "johnson"
+    "name": "johnson",
+    "stat": "cunning",
+    "boost": 2,
+    "doubled": false,
+    "effects": [],
+    "next_tier": "super_rare",
+    "next_cost": 3,
+    "essence": 0
    },
    "stats": {
     "might": 36,
@@ -280,7 +297,14 @@
     "species": "onkey",
     "species_name": "Onkey",
     "tier": "epic",
-    "name": "\u0398\u03ad\u03bc\u03b7"
+    "name": "\u0398\u03ad\u03bc\u03b7",
+    "stat": "luck",
+    "boost": 10,
+    "doubled": true,
+    "effects": [],
+    "next_tier": "legendary",
+    "next_cost": 6,
+    "essence": 0
    },
    "stats": {
     "might": 26,
@@ -327,9 +351,9 @@
    ],
    "last_featured_day": null,
    "enlisted": "2026-12-01",
-   "card": null,
+   "card": "cards/fot330.png",
    "fights": []
   }
  },
- "generated": "2026-12-01"
+ "generated": "2026-12-02"
 }
