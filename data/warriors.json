@@ -84,6 +84,14 @@
    "rp": 0,
    "division": "Mud",
    "level": 1
+  },
+  {
+   "handle": "the_true_pisser",
+   "name": "Piss the Angelic",
+   "faction": "iron_legion",
+   "rp": 0,
+   "division": "Mud",
+   "level": 1
   }
  ],
  "warriors": {
@@ -1022,7 +1030,105 @@
      "n": 7
     }
    ]
+  },
+  "the_true_pisser": {
+   "handle": "the_true_pisser",
+   "name": "Piss the Angelic",
+   "faction": "iron_legion",
+   "character": "juggernaut",
+   "trait": {
+    "name": "Unstoppable",
+    "desc": "Attacks cannot be dodged while below 50% HP"
+   },
+   "moves": {
+    "light": {
+     "name": "Golden Torrent",
+     "dmg": 17,
+     "acc": 0.95,
+     "cd": 0,
+     "fx": []
+    },
+    "heavy": {
+     "name": "The Will of Piss",
+     "dmg": 34,
+     "acc": 0.75,
+     "cd": 3,
+     "fx": [
+      "stagger"
+     ]
+    },
+    "special": {
+     "name": "Divine Stream",
+     "dmg": 40,
+     "acc": 0.7,
+     "cd": 5,
+     "fx": [
+      "sunder"
+     ]
+    }
+   },
+   "pet": {
+    "species": "the_hog",
+    "species_name": "Quarter Hog",
+    "tier": "common",
+    "name": "Moist Hog",
+    "stat": "grit",
+    "boost": 1,
+    "doubled": false,
+    "effects": [],
+    "next_tier": "rare",
+    "next_cost": 2,
+    "essence": 0
+   },
+   "stats": {
+    "might": 40,
+    "speed": 10,
+    "grit": 13,
+    "cunning": 32,
+    "luck": 5
+   },
+   "level": 1,
+   "xp": 0,
+   "unspent_points": 0,
+   "rp": 0,
+   "division": "Mud",
+   "best_division": "Mud",
+   "streak": 0,
+   "record": {
+    "wins": 0,
+    "losses": 0
+   },
+   "titles": [],
+   "giantslayer": 0,
+   "essence": 0,
+   "gold": 0,
+   "gear": {
+    "weapon": {
+     "tier": "common",
+     "soulbound": true
+    },
+    "armor": {
+     "tier": "rare",
+     "soulbound": true
+    },
+    "trinket": {
+     "tier": "common",
+     "soulbound": true
+    }
+   },
+   "spectrum": [
+    "hallowed_order",
+    "wild_host",
+    "iron_legion",
+    "ember_circle",
+    "shadow_court"
+   ],
+   "last_featured_day": null,
+   "enlisted": "2026-12-03",
+   "pw_hash": "021f953f8b38d9ab9ebc703414ae7d4c31b211836f7fe1ef363289fde1516448",
+   "card": null,
+   "fights": []
   }
  },
- "generated": "2026-12-02"
+ "generated": "2026-12-03"
 }
