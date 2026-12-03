@@ -194,6 +194,15 @@
    "card": "cards/sapampon.png",
    "fights": [
     {
+     "id": "ex12_the_true_pisser_sapampon",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "the_true_pisser",
+     "won": true,
+     "ticks": 29,
+     "n": 12
+    },
+    {
      "id": "ex05_sapampon_themystic",
      "day": 0,
      "kind": "exhibition",
@@ -588,6 +597,15 @@
    "pw_hash": "df5bb830eaca2400d7654974775bce82bd898ca46a9f1f45fe1a17ec07241dbd",
    "card": "cards/hanny.png",
    "fights": [
+    {
+     "id": "ex13_the_true_pisser_hanny",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "the_true_pisser",
+     "won": true,
+     "ticks": 42,
+     "n": 13
+    },
     {
      "id": "ex04_sapampon_hanny",
      "day": 0,
@@ -1155,6 +1173,24 @@
    "pw_hash": "021f953f8b38d9ab9ebc703414ae7d4c31b211836f7fe1ef363289fde1516448",
    "card": "cards/the_true_pisser.png",
    "fights": [
+    {
+     "id": "ex13_the_true_pisser_hanny",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "hanny",
+     "won": false,
+     "ticks": 42,
+     "n": 13
+    },
+    {
+     "id": "ex12_the_true_pisser_sapampon",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "sapampon",
+     "won": false,
+     "ticks": 29,
+     "n": 12
+    },
     {
      "id": "ex11_the_true_pisser_alexandramahajan",
      "day": 0,
