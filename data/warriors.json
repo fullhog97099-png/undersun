@@ -339,6 +339,15 @@
    "card": "cards/christopher_zorn.png",
    "fights": [
     {
+     "id": "ex09_the_true_pisser_christopher_zorn",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "the_true_pisser",
+     "won": false,
+     "ticks": 32,
+     "n": 9
+    },
+    {
      "id": "ex07_elli_risaman_christopher_zorn",
      "day": 0,
      "kind": "exhibition",
@@ -894,6 +903,15 @@
    "card": "cards/alexandramahajan.png",
    "fights": [
     {
+     "id": "ex11_the_true_pisser_alexandramahajan",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "the_true_pisser",
+     "won": false,
+     "ticks": 16,
+     "n": 11
+    },
+    {
      "id": "ex08_elli_risaman_alexandramahajan",
      "day": 0,
      "kind": "exhibition",
@@ -1012,6 +1030,15 @@
    "card": "cards/elli_risaman.png",
    "fights": [
     {
+     "id": "ex10_the_true_pisser_elli_risaman",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "the_true_pisser",
+     "won": false,
+     "ticks": 40,
+     "n": 10
+    },
+    {
      "id": "ex08_elli_risaman_alexandramahajan",
      "day": 0,
      "kind": "exhibition",
@@ -1126,8 +1153,36 @@
    "last_featured_day": null,
    "enlisted": "2026-12-03",
    "pw_hash": "021f953f8b38d9ab9ebc703414ae7d4c31b211836f7fe1ef363289fde1516448",
-   "card": null,
-   "fights": []
+   "card": "cards/the_true_pisser.png",
+   "fights": [
+    {
+     "id": "ex11_the_true_pisser_alexandramahajan",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "alexandramahajan",
+     "won": true,
+     "ticks": 16,
+     "n": 11
+    },
+    {
+     "id": "ex10_the_true_pisser_elli_risaman",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "elli_risaman",
+     "won": true,
+     "ticks": 40,
+     "n": 10
+    },
+    {
+     "id": "ex09_the_true_pisser_christopher_zorn",
+     "day": 0,
+     "kind": "exhibition",
+     "vs": "christopher_zorn",
+     "won": true,
+     "ticks": 32,
+     "n": 9
+    }
+   ]
   }
  },
  "generated": "2026-12-03"
