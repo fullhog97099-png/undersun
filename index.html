@@ -704,8 +704,8 @@ async function openReplay(id){let d;try{const r=await fetch("data/fights/"+id+".
   rpFighter("a",d.a);rpFighter("b",d.b);rpBars();
   $("rp_title").textContent=(d.day?"Day "+d.day+" · ":"")+d.kind;$("rp_tick").textContent="Tick 0 / "+d.ticks;$("rp_feed").innerHTML="";$("rp_done").style.display="none";
   $("rp_next").disabled=false;$("rp_play").disabled=false;$("rp_end").disabled=false;
-  rpMystic(0);$("replay").classList.add("on");document.body.style.overflow="hidden";$("replay").scrollTop=0;}
-function closeReplay(){rpStop();$("replay").classList.remove("on");document.body.style.overflow="";}
+  rpMystic(0);$("replay").classList.add("on");document.body.style.overflow="hidden";$("replay").scrollTop=0;if(window.DUSK_AUDIO)DUSK_AUDIO.fight();}
+function closeReplay(){rpStop();$("replay").classList.remove("on");document.body.style.overflow="";if(window.DUSK_AUDIO)DUSK_AUDIO.resume();}
 $("rp_close").onclick=closeReplay;$("replay").addEventListener("click",e=>{if(e.target===$("replay"))closeReplay();});
 $("rp_next").onclick=()=>{rpStop();rpStep();};$("rp_play").onclick=rpPlay;$("rp_end").onclick=()=>{rpStop();while(rpStep()){}};
 document.addEventListener("keydown",e=>{if(!$("replay").classList.contains("on"))return;if(e.key==="Escape")closeReplay();if(e.key===" "||e.key==="ArrowRight"){e.preventDefault();rpStop();rpStep();}});
@@ -742,20 +742,25 @@ document.addEventListener("click",async e=>{if(!(e.target&&e.target.id==="al_sen
   const body=encodeURIComponent(`ALLOCATE @${w.handle}\n${Object.entries(AL.split).filter(([k,v])=>v).map(([k,v])=>k+":"+v).join(" ")}\npw:${S.auth}`);
   location.href=`mailto:${INBOX.email}?subject=${encodeURIComponent("ALLOCATE @"+w.handle)}&body=${body}`;box.textContent="Your mail app should open with it filled in; just hit send.";box.className="sent on";btn.disabled=false;btn.textContent="Send it to the Mystic";});
 
-/* ---------------- the soundtrack: plays on its own where the browser allows it, otherwise from the first tap; the top-right button mutes */
+/* ---------------- the soundtrack: plays on its own where the browser allows it, otherwise from the first tap; the top-right button mutes.
+   The Pit is the fight music: it takes over while a replay is open and hands back to the rotation after. */
 (function(){const a=$("theme"),b=$("snd");if(!a||!b)return;
-  const TRACKS=[["audio/title_screen","Title Screen"],["audio/fight_ring","Fight Ring"],["audio/upon_us","Upon Us"],["audio/full_hog_theme","Full Hog Rising"],["audio/undersun","Undersun"]];let i=0;
+  const TRACKS=[["audio/title_screen","Title Screen"],["audio/fight_ring","Fight Ring"],["audio/upon_us","Upon Us"],["audio/full_hog_theme","Full Hog Rising"],["audio/undersun","Undersun"]];
+  const FIGHT=["audio/the_pit","The Pit"];let i=0,fighting=false,resumeAt=0;
   const canOgg=a.canPlayType&&a.canPlayType("audio/ogg; codecs=vorbis");
-  const load=k=>{i=k%TRACKS.length;a.src=TRACKS[i][0]+(canOgg?".ogg":".mp3");b.title=TRACKS[i][1];};
+  const src=t=>t[0]+(canOgg?".ogg":".mp3");
+  const load=k=>{i=k%TRACKS.length;a.src=src(TRACKS[i]);b.title=TRACKS[i][1];};
   let muted=false;try{muted=localStorage.getItem("dusk_sound")==="0";}catch(e){}
   const set=on=>{b.setAttribute("aria-pressed",on?"true":"false");b.querySelector("span").textContent=on?"Sound":"Muted";try{localStorage.setItem("dusk_sound",on?"1":"0");}catch(e){}};
   const tryPlay=()=>{if(muted)return;a.volume=0.7;const p=a.play();if(p&&p.catch)p.catch(()=>{});};
   load(0);set(!muted);
-  a.addEventListener("ended",()=>{load(i+1);tryPlay();});
+  a.addEventListener("ended",()=>{if(fighting){a.currentTime=0;tryPlay();return;}load(i+1);tryPlay();});
   tryPlay();
   const once=()=>{if(a.paused&&!muted)tryPlay();if(!a.paused)document.removeEventListener("pointerdown",once,true);};document.addEventListener("pointerdown",once,true);
   b.onclick=e=>{e.stopPropagation();if(muted){muted=false;set(true);tryPlay();}else{muted=true;set(false);a.pause();}};
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!a.paused)a.pause();}else if(!muted&&a.paused)tryPlay();});})();
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!a.paused)a.pause();}else if(!muted&&a.paused)tryPlay();});
+  window.DUSK_AUDIO={fight(){if(fighting)return;fighting=true;resumeAt=a.currentTime;a.src=src(FIGHT);b.title=FIGHT[1];tryPlay();},
+    resume(){if(!fighting)return;fighting=false;a.src=src(TRACKS[i]);b.title=TRACKS[i][1];a.addEventListener("loadedmetadata",()=>{try{a.currentTime=resumeAt;}catch(e){}},{once:true});tryPlay();}};})();
 
 /* ---------------- latest in the pit: every published fight, newest first, on the front step */
 (async function(){const box=$("recent");if(!box)return;const pub=await loadPublic();if(!pub)return;
